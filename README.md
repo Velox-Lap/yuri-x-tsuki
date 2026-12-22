@@ -21,3 +21,14 @@ The uploaded file named `music test - shiro.html` was an Instagram messages page
 2. Upload all files in this folder to the repository root.
 3. In Settings → Pages, choose Deploy from a branch, select `main` and `/ (root)`, then Save.
 4. GitHub Pages will provide the public website URL.
+
+
+## Project structure
+
+The website is separated into three maintainable files:
+
+- `index.html` — page structure and content.
+- `style.css` — all themes, layout, responsive styles, and animations.
+- `script.js` — piano visualizer, media controls, theme switch, stars, gallery interactions, and other behavior.
+
+Keep these three files in the repository root, beside the image, score, and video assets. The HTML loads `style.css` and `script.js` using relative paths.
