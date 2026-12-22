@@ -96,11 +96,79 @@ footer{text-align:center;color:var(--muted);padding:22px 0 44px;font-size:.84rem
  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* ===== Yuri x Tsuki visual polish ===== */
+:root{--deep:#7352ad;--deep2:#432d70;--glow:rgba(166,135,224,.28)}
+body{background:
+ radial-gradient(ellipse at 50% -12%,rgba(214,198,246,.75),transparent 42%),
+ radial-gradient(circle at 8% 42%,rgba(238,224,250,.58),transparent 24%),
+ radial-gradient(circle at 92% 72%,rgba(230,216,250,.55),transparent 25%),
+ linear-gradient(160deg,#fff 0%,#fbf8ff 48%,#f0e9fb 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.2;background-image:radial-gradient(#9b80c8 0.65px,transparent .65px);background-size:22px 22px}
+.progress-track{position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;background:#e8def8}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#a88cda,#e5b9df);box-shadow:0 0 12px #b89ae9;transition:width .12s}
+nav{position:sticky;top:0;z-index:30;height:64px;padding:0 14px;margin:0 -14px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,216,242,.7)}
+.nav-links{display:flex;gap:7px;align-items:center}
+.nav-links a{text-decoration:none;font-size:.76rem;color:#77668e;padding:8px 10px;border-radius:99px;transition:.2s}
+.nav-links a:hover{background:#f0e9fb;color:var(--deep2)}
+.hero-card{border:1px solid rgba(255,255,255,.95);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(250,246,255,.82));box-shadow:0 28px 90px rgba(77,52,117,.15),inset 0 1px 0 #fff}
+.hero-card:after,.hero-card:before{text-shadow:0 0 20px #b79be9}
+.hero-image{width:min(210px,44vw);border:5px solid #fff;outline:1px solid #e5d9f5;box-shadow:0 16px 42px rgba(88,62,133,.22);transition:transform .6s}
+.hero-image:hover{transform:rotate(-3deg) scale(1.035)}
+h1{background:linear-gradient(120deg,#38234f,#8b6bc1 52%,#c69bc9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.94);background:rgba(255,255,255,.78);box-shadow:0 18px 55px rgba(73,50,111,.09),inset 0 1px 0 white}
+.panel:before{content:"";position:absolute;top:0;left:9%;right:9%;height:1px;background:linear-gradient(90deg,transparent,#d8c7f0,transparent)}
+section{padding:32px 0 48px}
+.eyebrow{letter-spacing:.22em}
+.btn{background:linear-gradient(135deg,#9275c8,#67489f);box-shadow:0 9px 25px rgba(113,82,173,.25)}
+.btn:hover{background:linear-gradient(135deg,#7e60b7,#50367f);box-shadow:0 12px 30px rgba(113,82,173,.32)}
+.btn:focus-visible,.star:focus-visible,.envelope:focus-visible{outline:3px solid #c6a8ef;outline-offset:4px}
+.music-icon{background:linear-gradient(145deg,#eee6fb,#fff);box-shadow:inset 0 0 0 1px #e6dcf4,0 8px 22px #8469ae18;animation:musicGlow 3s ease-in-out infinite}
+.filebox{border-style:solid;border-color:#e8def5;background:linear-gradient(145deg,#fff,#faf7ff)}
+audio{accent-color:#8061b4}
+.stars{gap:14px}
+.star{position:relative;overflow:hidden;min-height:138px;background:linear-gradient(145deg,#fff 0%,#f7f1ff 100%);box-shadow:0 7px 22px rgba(91,65,133,.05)}
+.star:after{content:"";position:absolute;width:80px;height:80px;right:-35px;top:-35px;border-radius:50%;background:radial-gradient(circle,#d9c7f5aa,transparent 70%);transition:transform .4s}
+.star:hover:after{transform:scale(2)}
+.star.active{border-color:#a88bda;background:linear-gradient(145deg,#f2eaff,#fff);box-shadow:0 10px 30px rgba(130,96,185,.2)}
+.star.active .symbol{animation:twinkle .8s ease-in-out infinite alternate}
+.polaroid{border:1px solid #f1ebf8;border-radius:7px;box-shadow:0 12px 28px rgba(71,49,106,.12);transition:transform .35s,box-shadow .35s;cursor:zoom-in}
+.polaroid:hover{transform:translateY(-7px) rotate(0deg);box-shadow:0 20px 38px rgba(71,49,106,.18)}
+.photo{position:relative}
+.photo:after{content:"⌕";position:absolute;right:9px;bottom:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#ffffffd9;color:#60458f;font-size:1.25rem;opacity:0;transition:opacity .2s}
+.polaroid:hover .photo:after{opacity:1}
+.caption{font-size:.95rem}
+.question{background:radial-gradient(circle at 50% 0%,#fff 0%,transparent 52%),linear-gradient(135deg,#f1eaff,#fff7fc 70%,#f5edff)}
+.big-heart{filter:drop-shadow(0 8px 12px #b99ae877)}
+.answer{box-shadow:0 14px 35px rgba(84,60,126,.09)}
+footer{letter-spacing:.04em}
+.floating-top{position:fixed;right:17px;bottom:18px;z-index:25;width:43px;height:43px;border:1px solid #e4d9f2;border-radius:50%;background:#ffffffdf;color:#7352ad;box-shadow:0 8px 24px #5d477522;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
+.floating-top.show{opacity:1;transform:none;pointer-events:auto}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(25,16,39,.88);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(9px)}
+.lightbox.open{display:flex;animation:fadeIn .2s ease}
+.lightbox img{max-width:min(92vw,1000px);max-height:84vh;object-fit:contain;border-radius:12px;box-shadow:0 25px 80px #0008}
+.lightbox button{position:absolute;top:18px;right:20px;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff1a;color:white;font-size:1.5rem}
+.lightbox-caption{position:absolute;bottom:22px;color:white;text-align:center;font-size:.9rem}
+.sparkle{position:fixed;z-index:0;pointer-events:none;color:#b59bdc;opacity:0;animation:sparkleFloat 7s linear infinite;text-shadow:0 0 12px #cbb8eb}
+@keyframes musicGlow{50%{box-shadow:0 0 0 8px #d9c9f333,0 0 26px #bda5e966}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sparkleFloat{0%{opacity:0;transform:translateY(20px) rotate(0)}15%{opacity:.7}80%{opacity:.5}100%{opacity:0;transform:translateY(-100vh) rotate(150deg)}}
+@media(max-width:650px){
+ nav{margin:0 -4.3%;padding:0 4.3%;height:58px}
+ .nav-links{gap:0}.nav-links a{font-size:.68rem;padding:7px 6px}
+ .brand{font-size:.78rem}.date-pill{font-size:.68rem;padding:6px 9px}
+ .panel{border-radius:23px}
+ .hero-card{border-radius:25px}
+ .stars{gap:10px}.star{min-height:120px}
+}
+@media(max-width:390px){.nav-links a:nth-child(2){display:none}.brand{font-size:.72rem}}
+
 </style>
 </head>
 <body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
 <div class="wrap">
-<nav><div class="brand">✧ YURI × TSUKI</div><div class="date-pill">23 · 12 · 2026</div></nav>
+<nav><div class="brand">✧ YURI × TSUKI</div><div class="nav-links"><a href="#secret">Letter</a><a href="#memories">Stars</a><a href="#photos">Photos</a><a href="#question">♡</a></div><div class="date-pill">23 · 12 · 2026</div></nav>
 
 <header class="hero">
  <div class="hero-card">
@@ -149,7 +217,7 @@ footer{text-align:center;color:var(--muted);padding:22px 0 44px;font-size:.84rem
     เบราว์เซอร์ไม่รองรับการเล่นเสียง
    </audio>
    <div class="note">กดเล่นเพื่อฟังเพลงระหว่างอ่านเรื่องราว ♡</div>
-   <div class="note" id="audioStatus">ไฟล์เพลงที่ใช้: love.mp3</div>
+   <div class="note" id="audioStatus">The Language of Love · Elen Lackner</div>
   </div>
  </div>
 </section>
@@ -173,9 +241,9 @@ footer{text-align:center;color:var(--muted);padding:22px 0 44px;font-size:.84rem
  <div class="panel">
   <div class="center"><div class="eyebrow">POLAROID MEMORIES</div><h2>ช่วงเวลาที่อยากเก็บไว้</h2><p class="sub">ความทรงจำเล็ก ๆ ที่ Tsuki อยากเก็บไว้กับ Yuri ♡</p></div>
   <div class="polaroids">
-   <div class="polaroid"><div class="photo"><img src="memory1.webp" alt="ภาพความทรงจำของ Tsuki และ Yuri" loading="lazy"></div><div class="caption">a little moment ♡</div></div>
-   <div class="polaroid"><div class="photo"><img src="memory2.webp" alt="อีกหนึ่งช่วงเวลาที่อยากเก็บไว้" loading="lazy"></div><div class="caption">one of my favorites</div></div>
-   <div class="polaroid"><div class="photo"><img src="memory3.webp" alt="ภาพความทรงจำพิเศษของทั้งคู่" loading="lazy"></div><div class="caption">to be continued…</div></div>
+   <div class="polaroid" onclick="openPhoto(this)"><div class="photo"><img src="memory1.webp" alt="ภาพความทรงจำของ Tsuki และ Yuri" loading="lazy"></div><div class="caption">a little moment ♡</div></div>
+   <div class="polaroid" onclick="openPhoto(this)"><div class="photo"><img src="memory2.webp" alt="อีกหนึ่งช่วงเวลาที่อยากเก็บไว้" loading="lazy"></div><div class="caption">one of my favorites</div></div>
+   <div class="polaroid" onclick="openPhoto(this)"><div class="photo"><img src="memory3.webp" alt="ภาพความทรงจำพิเศษของทั้งคู่" loading="lazy"></div><div class="caption">to be continued…</div></div>
   </div>
  </div>
 </section>
@@ -210,8 +278,23 @@ footer{text-align:center;color:var(--muted);padding:22px 0 44px;font-size:.84rem
 </section>
 <footer>Made with care · Yuri × Tsuki · 23 December 2026</footer>
 </div>
+<button class="floating-top" id="topButton" aria-label="กลับขึ้นด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="lightbox" id="lightbox" onclick="closePhoto(event)" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่"><button aria-label="ปิด">×</button><img id="lightboxImage" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
 
 <script>
+function openPhoto(card){
+ const img=card.querySelector('img'),caption=card.querySelector('.caption');
+ const box=document.getElementById('lightbox');
+ document.getElementById('lightboxImage').src=img.src;
+ document.getElementById('lightboxImage').alt=img.alt;
+ document.getElementById('lightboxCaption').textContent=caption?caption.textContent:'';
+ box.classList.add('open');document.body.style.overflow='hidden';
+}
+function closePhoto(event){
+ if(event && event.target.id==='lightboxImage')return;
+ document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();});
 function toggleLetter(){
  const e=document.getElementById('envelope'),p=document.getElementById('letterPaper');
  const opened=e.classList.toggle('open');
@@ -229,6 +312,7 @@ const starNotes=[
 function showStar(i){
  const box=document.getElementById('starMessage');
  box.textContent=starNotes[i];box.style.display='block';
+ document.querySelectorAll('.star').forEach((el,index)=>el.classList.toggle('active',index===i));
 }
 function showAnswer(which){
  document.getElementById('yesAnswer').style.display=which==='yes'?'block':'none';
@@ -252,7 +336,23 @@ const observer=new IntersectionObserver(entries=>{
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const player=document.getElementById('player');
-player.addEventListener('error',()=>{document.getElementById('audioStatus').textContent='ยังไม่พบไฟล์ love.mp3 — เพิ่มไฟล์เพลง MP3 ในโฟลเดอร์เดียวกับ index.html';});
+player.addEventListener('error',()=>{document.getElementById('audioStatus').textContent='ไม่สามารถโหลดไฟล์เพลงได้ กรุณาตรวจสอบไฟล์ MP3 ใน Repository';});
+const progress=document.getElementById('progressBar'),topButton=document.getElementById('topButton');
+function updateScrollUI(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ progress.style.width=(max>0?(scrollY/max)*100:0)+'%';
+ topButton.classList.toggle('show',scrollY>500);
+}
+addEventListener('scroll',updateScrollUI,{passive:true});updateScrollUI();
+let sparkleCount=0;
+function addSparkle(){
+ if(sparkleCount>12)return;
+ const el=document.createElement('span');el.className='sparkle';el.textContent=['✦','✧','⋆'][Math.floor(Math.random()*3)];
+ el.style.left=Math.random()*100+'vw';el.style.bottom='-20px';el.style.fontSize=(10+Math.random()*13)+'px';
+ el.style.animationDuration=(6+Math.random()*4)+'s';document.body.appendChild(el);sparkleCount++;
+ setTimeout(()=>{el.remove();sparkleCount--;},10000);
+}
+setInterval(addSparkle,950);
 </script>
 </body>
 </html>
