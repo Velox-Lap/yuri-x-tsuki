@@ -195,10 +195,12 @@ const attemptAutoplay=async()=>{
  autoplayResolved=true;
  await startMusic('autoplay');
 };
-window.addEventListener('pointerdown',()=>{
+window.addEventListener('pointerdown',(event)=>{
+ if(event.target.closest('#musicToggle'))return;
  if(player.paused)startMusic('gesture');
 },{once:true,capture:true});
-window.addEventListener('keydown',()=>{
+window.addEventListener('keydown',(event)=>{
+ if(event.target.closest('#musicToggle'))return;
  if(player.paused)startMusic('gesture');
 },{once:true,capture:true});
 attemptAutoplay();
