@@ -1241,7 +1241,7 @@ setInterval(addSparkle,950);
   let pageIndex=measureNumber<=29?0:measureNumber<=53?1:2;
   if(!manual||!player.paused)setPage(pageIndex,true);
   const currentPage=pages[pageIndex];
-  measure.textContent='MEASURE '+String(measureNumber).padStart(2,'0')+' / 61';
+  measure.textContent=''APPROX. SECTION '+String(measureNumber).padStart(2,'0')+' / 61';
   fill.style.width=(progress*100)+'%';
   // Move a restrained laser highlight down the displayed page as playback progresses.
   if(pageIndex===selected){
