@@ -163,6 +163,56 @@ footer{letter-spacing:.04em}
 }
 @media(max-width:390px){.nav-links a:nth-child(2){display:none}.brand{font-size:.72rem}}
 
+
+/* ===== Motion pass: soft, romantic and mobile-friendly ===== */
+body{background-size:160% 160%;animation:lavender-drift 24s ease-in-out infinite alternate}
+.hero-card{animation:hero-arrive 1s cubic-bezier(.2,.75,.25,1) both}
+.hero-image{animation:portrait-float 5s ease-in-out 1s infinite}
+.hero .eyebrow{animation:fade-up .7s .25s both}
+.hero h1{animation:fade-up .85s .38s both}
+.hero .sub{animation:fade-up .85s .52s both}
+.hero .btn{animation:fade-up .85s .68s both;position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:-80%;left:-45%;width:28%;height:260%;background:linear-gradient(90deg,transparent,#ffffff75,transparent);transform:rotate(22deg);animation:button-shimmer 5s ease-in-out 2s infinite}
+.envelope{animation:envelope-hover 4.5s ease-in-out infinite}
+.seal{animation:seal-glow 2.8s ease-in-out infinite}
+.music-icon{position:relative;overflow:hidden;animation:music-bob 3.4s ease-in-out infinite}
+.music-icon:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #bba4e6;animation:music-ring 2.8s ease-out infinite}
+.star{animation:star-arrive .65s both}
+.stars .star:nth-child(2){animation-delay:.07s}.stars .star:nth-child(3){animation-delay:.14s}
+.stars .star:nth-child(4){animation-delay:.21s}.stars .star:nth-child(5){animation-delay:.28s}
+.stars .star:nth-child(6){animation-delay:.35s}
+.star .symbol{animation:star-twinkle 2.8s ease-in-out infinite}
+.star:nth-child(2) .symbol{animation-delay:.5s}.star:nth-child(3) .symbol{animation-delay:1s}
+.star:nth-child(4) .symbol{animation-delay:1.5s}.star:nth-child(5) .symbol{animation-delay:2s}
+.star:nth-child(6) .symbol{animation-delay:2.5s}
+.polaroid{animation:photo-settle .8s both}
+.polaroid:nth-child(2){animation-delay:.12s}.polaroid:nth-child(3){animation-delay:.24s}
+.big-heart{animation:heartbeat 1.6s ease-in-out infinite,heart-glow 3s ease-in-out infinite}
+.question .btn{transition:transform .25s,box-shadow .25s,filter .25s}
+.question .btn:hover{transform:translateY(-4px) scale(1.035);filter:saturate(1.12)}
+.answer{transform-origin:top center}
+.reveal.visible .eyebrow{animation:fade-up .65s .08s both}
+.reveal.visible h2{animation:fade-up .7s .14s both}
+.reveal.visible .sub{animation:fade-up .7s .22s both}
+@keyframes lavender-drift{0%{background-position:0% 20%}100%{background-position:100% 80%}}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(28px) scale(.975);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+@keyframes portrait-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes button-shimmer{0%,72%{left:-45%;opacity:0}78%{opacity:1}100%{left:140%;opacity:0}}
+@keyframes envelope-hover{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-.7deg)}}
+@keyframes seal-glow{0%,100%{box-shadow:0 3px 8px #634c8b40}50%{box-shadow:0 0 0 7px #b99de533,0 4px 18px #8063b766}}
+@keyframes music-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes music-ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes star-arrive{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes star-twinkle{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #c8b3ed)}50%{transform:scale(1.13);filter:drop-shadow(0 0 8px #c8b3ed)}}
+@keyframes photo-settle{from{opacity:0;transform:translateY(16px) rotate(0)}to{opacity:1}}
+@keyframes heart-glow{0%,100%{filter:drop-shadow(0 5px 9px #b99ae855)}50%{filter:drop-shadow(0 5px 17px #b99ae8aa)}}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none;background-size:auto}
+ .hero-card,.hero-image,.hero .eyebrow,.hero h1,.hero .sub,.hero .btn,.envelope,.seal,.music-icon,.star,.star .symbol,.polaroid,.reveal.visible .eyebrow,.reveal.visible h2,.reveal.visible .sub{animation:none!important}
+ .btn:after,.music-icon:after{display:none}
+}
+
 </style>
 </head>
 <body>
