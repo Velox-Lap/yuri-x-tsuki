@@ -453,6 +453,196 @@ body,nav,.hero-card,.panel,.filebox,.letter-paper,.star,.question,.answer,.date-
  .reveal{filter:none;opacity:1;transform:none;transition:none}
 }
 
+
+/* ===== Interactive Piano / Neon Note Trails ===== */
+.piano-console{margin-top:24px;padding:clamp(14px,3vw,22px);border-radius:26px;background:linear-gradient(145deg,#171225,#241833 58%,#30203f);border:1px solid #80649d66;box-shadow:0 20px 48px #3d28572b,inset 0 1px 0 #ffffff20;color:#f5edff;overflow:hidden;position:relative}
+.piano-console:before{content:"";position:absolute;inset:-30% -10%;background:radial-gradient(ellipse at 50% 0%,#a979da28,transparent 58%);pointer-events:none}
+.piano-console-head,.piano-keyboard-label{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+.piano-console-head>div{display:grid;gap:4px;text-align:left}
+.piano-kicker{font-size:.6rem;letter-spacing:.22em;color:#c2a8ec}
+.piano-console-head strong{font-family:Georgia,serif;font-size:1.2rem;letter-spacing:.02em;color:#fff}
+.piano-live-state{font-size:.7rem;color:#cbbde0;display:flex;align-items:center;gap:7px}
+.piano-live-state i{width:7px;height:7px;border-radius:50%;background:#9a86b9;box-shadow:0 0 9px currentColor}
+.piano-live-state.playing i{background:#d5aaff;color:#d5aaff;animation:live-blink .9s infinite alternate}
+.piano-roll-wrap{height:174px;position:relative;margin:16px 0 0;border-radius:16px;overflow:hidden;border:1px solid #a68ac233;background:
+ linear-gradient(180deg,#16101f,#1d142a 70%,#251834);
+ box-shadow:inset 0 0 32px #0007}
+#pianoRoll{position:absolute;inset:0;width:100%;height:100%;display:block}
+.roll-caption{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;color:#ab97c9;font-size:.52rem;letter-spacing:.16em;pointer-events:none}
+.piano-keyboard-wrap{margin-top:15px}
+.piano-keyboard-label{color:#c4b2db;font-size:.65rem;letter-spacing:.07em;margin-bottom:8px}
+.piano-keyboard-label span:last-child{font-size:.55rem;letter-spacing:.15em;color:#907aa9}
+.piano-keys{height:112px;position:relative;display:block;border-radius:0 0 9px 9px;overflow:hidden;background:#100c17;box-shadow:0 12px 25px #0005;border:1px solid #b79bce66;touch-action:pan-y}
+.piano-key{position:absolute;top:0;border:0;margin:0;padding:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;transition:background .12s,box-shadow .12s}
+.piano-key.white{height:100%;z-index:1;border-right:1px solid #c9bfd6;border-radius:0 0 5px 5px;background:linear-gradient(90deg,#fff,#f0eaf6 84%,#d9d0e4);box-shadow:inset 0 -5px 0 #d7cfe0;color:#877c91}
+.piano-key.white:nth-child(odd){background:linear-gradient(90deg,#fff,#f7f2fb 85%,#e5ddec)}
+.piano-key.black{height:64%;z-index:3;border-radius:0 0 5px 5px;background:linear-gradient(90deg,#100c18,#32243d 52%,#100c18);box-shadow:0 4px 8px #0009,inset 0 -4px 0 #08060d;color:#d9c8ef}
+.piano-key .key-label{font-size:.48rem;opacity:.62;pointer-events:none}
+.piano-key.black .key-label{font-size:.4rem;opacity:.5}
+.piano-key.is-lit{background:linear-gradient(180deg,#f5eaff,#cba8ff 70%,#9a6be4)!important;box-shadow:0 0 16px #c99bff,0 0 30px #a36ce7,inset 0 -5px 0 #9c70cd!important;color:#39234f!important}
+.piano-key.black.is-lit{background:linear-gradient(180deg,#e7ccff,#9b67d9 75%,#633c9c)!important;color:#fff!important}
+.piano-footnote{margin-top:11px;color:#ad9cbe;font-size:.67rem;line-height:1.7;text-align:left}
+@keyframes live-blink{to{opacity:.4;box-shadow:0 0 3px currentColor}}
+body[data-theme="dark"] .piano-console{box-shadow:0 22px 55px #0009,inset 0 1px 0 #ffffff20}
+@media(max-width:650px){.piano-console{padding:13px;border-radius:20px}.piano-roll-wrap{height:145px}.piano-keys{height:91px}.piano-key-label{display:none}}
+
+/* ===== Letterpress envelope and textured stationery ===== */
+.envelope{width:min(340px,82vw);height:205px;perspective:900px;filter:drop-shadow(0 18px 22px #5940783b)}
+.env-back{inset:20px 0 0;border-radius:13px;background:linear-gradient(145deg,#e9def8,#c6b2e7);box-shadow:inset 0 1px 0 #ffffffaa,inset 0 -7px 15px #8f75b522}
+.env-front{inset:69px 0 0;clip-path:polygon(0 0,50% 63%,100% 0,100% 100%,0 100%);border-radius:0 0 13px 13px;background:linear-gradient(145deg,#d8c9f0,#b99fdf);box-shadow:inset 0 -5px 12px #8060a42b}
+.env-flap{inset:20px 0 auto;height:124px;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(150deg,#f4effb 0%,#dfd2f2 100%);filter:drop-shadow(0 5px 4px #6d528b28);transform-origin:50% 0}
+.env-letter-preview{position:absolute;z-index:2;left:50%;top:34px;transform:translateX(-50%);width:72%;height:132px;border-radius:5px;background:linear-gradient(110deg,#fffdf8,#f8f1e7);box-shadow:0 4px 15px #5f477d24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#77618e;transition:transform .8s cubic-bezier(.2,.8,.25,1)}
+.env-letter-preview:before{content:"";position:absolute;inset:7px;border:1px solid #d9c9b5}
+.env-letter-preview small{font-size:.55rem;letter-spacing:.25em}
+.env-letter-preview strong{font-family:Georgia,serif;font-size:1.45rem;letter-spacing:.22em;color:#6b4c91}
+.env-letter-preview em{font-family:Georgia,serif;font-size:.72rem;color:#a28d9f}
+.env-bottom-detail{position:absolute;z-index:4;bottom:9px;left:0;right:0;text-align:center;color:#8065a5;font-size:.5rem;letter-spacing:.3em;opacity:.8}
+.seal{width:49px;height:49px;top:99px;background:radial-gradient(circle at 32% 25%,#d0b4ed,#9472c4 58%,#6e4c9f);border:2px solid #d7c4f0;box-shadow:0 4px 9px #4d346e66,inset 0 2px 4px #ffffff6b,inset 0 -4px 6px #51357e75;font-family:Georgia,serif;font-size:1.35rem}
+.seal:after{content:"";position:absolute;inset:5px;border:1px solid #f1e7ff88;border-radius:50%}
+.envelope.open .env-letter-preview{transform:translate(-50%,-56px) scale(1.04);z-index:5}
+.envelope.open .seal{opacity:0;transform:translate(-50%,12px) scale(.5);transition:.3s}
+.letter-paper{
+ position:relative;isolation:isolate;max-width:690px;margin:18px auto 0;padding:clamp(26px,5vw,42px);
+ border:1px solid #e5d8c5;border-radius:3px;
+ background:
+  radial-gradient(ellipse at 12% 8%,#ffffffd9,transparent 36%),
+  repeating-linear-gradient(0deg,transparent 0 31px,#b9a6d21a 32px,#b9a6d21a 33px),
+  linear-gradient(115deg,#fffdf7,#f7f0e5 54%,#fffaf0);
+ box-shadow:0 22px 50px #4c37612b,0 3px 8px #4c37611a;
+ transform-origin:top center;animation:letter-unfold .9s cubic-bezier(.18,.75,.22,1) both;
+}
+.letter-paper:before{content:"";position:absolute;inset:11px;border:1px solid #d9c8b4;pointer-events:none;z-index:-1}
+.letter-paper:after{content:"✦  A LETTER FOR YURI  ✦";position:relative;display:block;text-align:center;font-family:Georgia,serif;font-size:.65rem;letter-spacing:.2em;color:#9a7d9e;margin-bottom:21px}
+.letter-paper p{font-family:Georgia,"Times New Roman",serif;color:#594a60!important;font-size:1.03rem;line-height:2.25;position:relative;padding:3px 8px 8px}
+@keyframes letter-unfold{0%{opacity:0;transform:translateY(34px) rotateX(-12deg) scale(.96);filter:blur(4px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none}}
+body[data-theme="dark"] .letter-paper{background:repeating-linear-gradient(0deg,transparent 0 31px,#b8a2d21a 32px,#b8a2d21a 33px),linear-gradient(115deg,#30263a,#292034 55%,#34283e);border-color:#665174}
+body[data-theme="dark"] .letter-paper:before{border-color:#705b7b}
+body[data-theme="dark"] .letter-paper:after{color:#c1a4d5}
+body[data-theme="dark"] .letter-paper p{color:#eee2f3!important}
+body[data-theme="dark"] .env-letter-preview{background:linear-gradient(110deg,#e9e0ee,#d8cbe2)}
+body[data-theme="dark"] .env-letter-preview strong{color:#5a3d75}
+
+/* ===== Six constellation cards: orbits, rays and discovery states ===== */
+.star-counter{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:420px;margin:20px auto 2px;padding:10px 14px;border:1px solid #e6dcf3;border-radius:99px;background:#ffffff80;color:#8a79a2}
+.star-counter>span{font-size:.59rem;letter-spacing:.18em}
+.star-counter strong{font-family:Georgia,serif;font-size:1.05rem;color:#8061b5}
+.star-counter strong i{font-style:normal;font-size:.78rem;color:#a797bc}
+.stars{gap:17px;position:relative}
+.star{
+ min-height:194px;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;
+ border:1px solid #e6dcf4;background:linear-gradient(150deg,#fff 0%,#f6f0ff 66%,#eee6fb 100%);
+ padding:14px 10px 13px;gap:5px;
+ box-shadow:0 12px 30px #72569a12,inset 0 1px 0 #fff;
+}
+.star:before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 72%,#b69ae52b 82%,transparent 90%);opacity:0;transition:opacity .5s;animation:star-card-rotate 12s linear infinite}
+.star:after{content:"";position:absolute;inset:auto 12% 0;height:1px;background:linear-gradient(90deg,transparent,#c4a8e8,transparent)}
+.star:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 18px 42px #72569a22,0 0 0 1px #c9b4e8}
+.star.is-discovered{border-color:#a98bd4;box-shadow:0 0 0 2px #c6a9ed55,0 15px 36px #8c65b52b,inset 0 0 22px #e5d7f7}
+.star.is-discovered:before{opacity:1}
+.star-index{font-size:.49rem;letter-spacing:.16em;color:#9c89b8}
+.star-orbit{position:relative;width:75px;height:75px;display:grid;place-items:center;margin:2px auto 3px}
+.star-orbit:before,.star-orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid #c9b5e5;inset:7px;box-shadow:0 0 15px #c8b0e355}
+.star-orbit:after{inset:17px;border-style:dashed;border-color:#d9c9ed;transform:rotate(-25deg)}
+.orbit-ring{position:absolute;inset:0;border:1px solid #d4c4e9;border-radius:50%;transform:rotateX(62deg) rotate(-25deg);animation:orbit-spin 7s linear infinite}
+.orbit-satellite{position:absolute;width:7px;height:7px;top:2px;left:50%;border-radius:50%;background:#a988d5;box-shadow:0 0 9px #a988d5;transform-origin:0 35px;animation:satellite-spin 4s linear infinite}
+.star .symbol{font-size:2.25rem;color:#9977c8;filter:drop-shadow(0 0 8px #c5a9eb);z-index:1;line-height:1}
+.star strong{font-size:.92rem;color:#5a4476}
+.star small{font-size:.7rem;color:#9585a8}
+.star-cta{display:flex;align-items:center;gap:7px;margin-top:5px;color:#8d72b6;font-size:.58rem;letter-spacing:.08em;transition:gap .2s}
+.star:hover .star-cta{gap:13px}
+.star.is-discovered .star-cta{color:#7652ab}
+.star.is-discovered .star-cta:before{content:"✓";font-size:.7rem}
+.star:nth-child(2) .orbit-ring{animation-duration:9s;transform:rotateX(62deg) rotate(42deg)}
+.star:nth-child(3) .orbit-ring{animation-duration:6s;transform:rotateX(72deg) rotate(-50deg)}
+.star:nth-child(4) .orbit-ring{animation-duration:10s;transform:rotateX(48deg) rotate(35deg)}
+.star:nth-child(5) .orbit-ring{animation-duration:8s;transform:rotateX(66deg) rotate(-15deg)}
+.star:nth-child(6) .orbit-ring{animation-duration:11s;transform:rotateX(58deg) rotate(70deg)}
+.star-message{max-width:610px;position:relative;overflow:hidden;text-align:center;background:linear-gradient(135deg,#fff,#f5edff);border:1px solid #d9c9ed;box-shadow:0 18px 40px #72569a17;transform-origin:top;animation:star-message-in .55s both}
+.star-message-kicker{font-size:.58rem;letter-spacing:.23em;color:#9879bd}
+.star-message h3{font-family:Georgia,serif;font-size:1.32rem;color:#5b4379;margin:9px 0 4px}
+.star-message p{margin:3px 0 0;color:#716180;line-height:1.9}
+@keyframes star-card-rotate{to{transform:rotate(360deg)}}
+@keyframes orbit-spin{to{transform:rotateX(62deg) rotate(335deg)}}
+@keyframes satellite-spin{to{transform:rotate(360deg)}}
+@keyframes star-message-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+body[data-theme="dark"] .star-counter{background:#271d36;border-color:#57436e;color:#beadd2}
+body[data-theme="dark"] .star-counter strong{color:#d5b9fb}
+body[data-theme="dark"] .star{background:linear-gradient(150deg,#30223f,#241a34 66%,#332342);border-color:#574268;box-shadow:0 12px 32px #0004,inset 0 1px 0 #ffffff10}
+body[data-theme="dark"] .star-index,body[data-theme="dark"] .star small{color:#b7a5ce}
+body[data-theme="dark"] .star strong{color:#f0e6fa}
+body[data-theme="dark"] .star-orbit:before{border-color:#9879ba;box-shadow:0 0 17px #a37bc966}
+body[data-theme="dark"] .orbit-ring{border-color:#765a97}
+body[data-theme="dark"] .orbit-satellite{background:#dfbcff;box-shadow:0 0 12px #cb9fff}
+body[data-theme="dark"] .star .symbol{color:#dfc4ff;filter:drop-shadow(0 0 12px #b78ce9)}
+body[data-theme="dark"] .star.is-discovered{border-color:#c49be9;box-shadow:0 0 0 2px #bb94e655,0 15px 36px #0007,inset 0 0 26px #a27bc52b}
+body[data-theme="dark"] .star-message{background:linear-gradient(135deg,#342543,#241a34);border-color:#6b5286}
+body[data-theme="dark"] .star-message h3{color:#eadcff}
+body[data-theme="dark"] .star-message p{color:#c6b6d9}
+
+/* ===== Memory cards: flip, favorite, zoom & navigation ===== */
+.memory-card{perspective:1300px;cursor:default;transform:none!important;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+.memory-inner{position:relative;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.2,1)}
+.memory-card.flipped .memory-inner{transform:rotateY(180deg)}
+.memory-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:9px}
+.memory-front{position:relative;background:#fff;padding:12px 12px 14px;box-shadow:0 12px 28px #47316a20;border:1px solid #f1ebf8;transform:rotate(-1deg)}
+.memory-card:nth-child(2) .memory-front{transform:rotate(1.3deg)}
+.memory-card:nth-child(3) .memory-front{transform:rotate(-.5deg)}
+.memory-back{position:absolute;inset:0;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 22px;background:radial-gradient(circle at 50% 8%,#fff,#f6effe 72%,#ebe1f6);border:1px solid #e4d7f2;box-shadow:0 12px 28px #47316a20;transform:rotateY(180deg);color:#5d4776}
+.memory-back-kicker{font-size:.56rem;letter-spacing:.2em;color:#9b83b7}
+.memory-back-flower{font-size:3rem;color:#b49ad8;margin:17px 0;filter:drop-shadow(0 0 12px #d7c2f0)}
+.memory-back p{font-family:Georgia,serif;font-size:1.05rem;line-height:2;margin:0 0 18px}
+.memory-actions{display:flex;justify-content:space-between;gap:7px;padding:10px 3px 0}
+.memory-action{border:1px solid #e7def1;border-radius:99px;background:#fbf8ff;color:#775b9a;padding:7px 10px;font-size:.65rem;transition:.2s}
+.memory-action:hover{transform:translateY(-2px);background:#f0e8fb;border-color:#c9b3e6}
+.memory-action.is-favorite{background:#f8e8f4;color:#aa5790;border-color:#e7bbda}
+.memory-action.is-favorite:first-letter{color:#d15c9e}
+.photo{cursor:zoom-in;position:relative}
+.photo img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .45s}
+.memory-card:hover .photo img{transform:scale(1.055);filter:saturate(1.08)}
+.photo-zoom-hint{position:absolute;right:10px;bottom:10px;border:1px solid #ffffff77;border-radius:99px;padding:6px 9px;background:#21152c9c;backdrop-filter:blur(8px);color:#fff;font-size:.52rem;letter-spacing:.14em;opacity:0;transform:translateY(5px);transition:.2s}
+.memory-card:hover .photo-zoom-hint{opacity:1;transform:none}
+.gallery-note{margin:18px 0 0;text-align:center;color:#9787a8;font-size:.68rem;letter-spacing:.035em}
+.gallery-note span{color:#d28cb8;font-size:1rem}
+body[data-theme="dark"] .memory-front{background:#f5effb}
+body[data-theme="dark"] .memory-back{background:radial-gradient(circle at 50% 8%,#443253,#2b203a 72%,#241a32);border-color:#665078;color:#efe3fb}
+body[data-theme="dark"] .memory-back-kicker{color:#c2a9dd}
+body[data-theme="dark"] .memory-back-flower{color:#d5b2f0}
+body[data-theme="dark"] .memory-action{background:#332541;border-color:#67527d;color:#e5d7f5}
+body[data-theme="dark"] .memory-action.is-favorite{background:#59324f;color:#ffd6ed;border-color:#9b6289}
+body[data-theme="dark"] .gallery-note{color:#b7a5ca}
+
+/* Lightbox gallery browsing */
+.lightbox{gap:15px}
+.lightbox-close,.lightbox-prev,.lightbox-next{z-index:3;display:grid;place-items:center;cursor:pointer}
+.lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff20;color:white;font-size:2rem;line-height:1;backdrop-filter:blur(12px)}
+.lightbox-prev{left:18px}.lightbox-next{right:18px}
+.lightbox-bottom{position:absolute;left:15px;right:15px;bottom:18px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;color:#fff}
+.lightbox-caption{position:static;color:#fff}
+.lightbox-favorite{border:1px solid #ffffff66;border-radius:99px;background:#ffffff20;color:white;padding:8px 13px;font-size:.72rem;backdrop-filter:blur(12px)}
+.lightbox-favorite.is-favorite{background:#a75591a8;border-color:#ffd6f0}
+.lightbox-count{font-size:.66rem;letter-spacing:.14em;color:#d4c5e6}
+@media(max-width:650px){
+ .lightbox img{max-width:94vw;max-height:76vh}
+ .lightbox-prev,.lightbox-next{width:38px;height:38px;font-size:1.6rem;top:auto;bottom:76px}
+ .lightbox-prev{left:18px}.lightbox-next{right:18px}
+ .lightbox-bottom{bottom:18px;gap:9px}
+ .memory-front{padding:9px 9px 12px}
+ .memory-back{padding:20px 16px}
+}
+ 
+/* ===== Desktop pointer aura and tiny sparkle trail ===== */
+.cursor-aura{position:fixed;left:0;top:0;width:24px;height:24px;border-radius:50%;z-index:200;pointer-events:none;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,#d8b8ff70 0%,#bd9be944 32%,transparent 72%);filter:blur(1px);mix-blend-mode:screen;transition:opacity .25s}
+.cursor-aura.visible{opacity:1}
+.mouse-spark{position:fixed;z-index:199;pointer-events:none;color:#a88bd4;text-shadow:0 0 10px #d6b8ff;animation:mouse-spark-fade .75s ease-out forwards}
+@keyframes mouse-spark-fade{0%{opacity:.95;transform:translate(-50%,-50%) scale(.65) rotate(0)}100%{opacity:0;transform:translate(-50%,-90%) scale(1.5) rotate(65deg)}}
+@media(hover:hover) and (pointer:fine){.cursor-aura{display:block}}
+@media(hover:none),(pointer:coarse){.cursor-aura,.mouse-spark{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+ .piano-key,.star,.memory-inner,.memory-action,.photo img{transition:none!important}
+ .env-letter-preview,.letter-paper,.star-orbit,.orbit-ring,.orbit-satellite,.star:before,.piano-live-state i{animation:none!important}
+ .mouse-spark,.cursor-aura{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -476,7 +666,7 @@ body,nav,.hero-card,.panel,.filebox,.letter-paper,.star,.question,.answer,.date-
   <p class="sub">ลองกดเปิดซองจดหมายดูนะ</p>
   <div class="envelope-area">
    <button class="envelope" id="envelope" aria-label="เปิดหรือปิดซองจดหมาย" aria-expanded="false" aria-controls="letterPaper" onclick="toggleLetter()">
-    <span class="env-back"></span><span class="env-flap"></span><span class="env-front"></span><span class="seal">♡</span>
+    <span class="env-back"></span><span class="env-letter-preview"><small>A LETTER FOR</small><strong>YURI</strong><em>with love, Tsuki</em></span><span class="env-flap"></span><span class="env-front"></span><span class="seal">♡</span><span class="env-bottom-detail">23 · XII · 2026</span>
    </button>
    <div class="letter-paper" id="letterPaper">
     <p>ถึง Yuri,
@@ -508,6 +698,21 @@ body,nav,.hero-card,.panel,.filebox,.letter-paper,.star,.question,.answer,.date-
    </audio>
    <div class="note">กดเล่นเพื่อฟังเพลงระหว่างอ่านเรื่องราว ♡</div>
    <div class="note" id="audioStatus">The Language of Love · Elen Lackner</div>
+   <div class="piano-console">
+    <div class="piano-console-head">
+     <div><span class="piano-kicker">LIVE PIANO VISUALIZER</span><strong>Notes in the air</strong></div>
+     <span class="piano-live-state" id="pianoStatus"><i></i> รอเสียงเพลง</span>
+    </div>
+    <div class="piano-roll-wrap">
+     <canvas id="pianoRoll" aria-label="ภาพโน้ตเปียโนเคลื่อนไหวตามเสียงเพลง"></canvas>
+     <div class="roll-caption"><span>NEON NOTE TRAILS</span><span>LISTEN · FEEL · REMEMBER</span></div>
+    </div>
+    <div class="piano-keyboard-wrap">
+     <div class="piano-keyboard-label"><span>แตะคีย์เพื่อเล่นโน้ต</span><span>2 OCTAVES · C4 — B5</span></div>
+     <div class="piano-keys" id="pianoKeys" aria-label="เปียโนเสมือนสองอ็อกเทฟ"></div>
+    </div>
+    <div class="piano-footnote">เมื่อเปิดเพลง แสงโน้ตจะตอบสนองตามย่านความถี่ของเสียงเพลง · แตะคีย์เพื่อทดลองเล่นเสียงเปียโนสั้น ๆ</div>
+   </div>
   </div>
  </div>
 </section>
@@ -515,15 +720,20 @@ body,nav,.hero-card,.panel,.filebox,.letter-paper,.star,.question,.answer,.date-
 <section id="memories" class="reveal">
  <div class="panel">
   <div class="center"><div class="eyebrow">CONSTELLATION OF US</div><h2>ดาวแห่งความทรงจำ</h2><p class="sub">แตะดาวแต่ละดวง แล้วอ่านข้อความที่ Tsuki อยากบอก</p></div>
+  <div class="star-counter"><span>CONSTELLATIONS DISCOVERED</span><strong><b id="starCount">0</b><i> / 6</i></strong></div>
   <div class="stars">
-   <button class="star" onclick="showStar(0)"><span class="symbol">✦</span><strong>ดาวดวงแรก</strong><small>จุดเริ่มต้น</small></button>
-   <button class="star" onclick="showStar(1)"><span class="symbol">✧</span><strong>ดาวดวงที่สอง</strong><small>รอยยิ้ม</small></button>
-   <button class="star" onclick="showStar(2)"><span class="symbol">⋆</span><strong>ดาวดวงที่สาม</strong><small>ระยะทาง</small></button>
-   <button class="star" onclick="showStar(3)"><span class="symbol">✧</span><strong>ดาวดวงที่สี่</strong><small>ความตั้งใจ</small></button>
-   <button class="star" onclick="showStar(4)"><span class="symbol">✦</span><strong>ดาวดวงที่ห้า</strong><small>วันพรุ่งนี้</small></button>
-   <button class="star" onclick="showStar(5)"><span class="symbol">⋆</span><strong>ดาวดวงสุดท้าย</strong><small>บทต่อไป</small></button>
+   <button class="star" data-star="0" onclick="showStar(0)"><span class="star-index">01 · FIRST LIGHT</span><span class="star-orbit"><i class="orbit-ring"></i><i class="orbit-satellite"></i><span class="symbol">✦</span></span><strong>ดาวดวงแรก</strong><small>จุดเริ่มต้น</small><span class="star-cta">แตะเพื่อค้นพบ <b>↗</b></span></button>
+   <button class="star" data-star="1" onclick="showStar(1)"><span class="star-index">02 · SOFT SMILE</span><span class="star-orbit"><i class="orbit-ring"></i><i class="orbit-satellite"></i><span class="symbol">✧</span></span><strong>ดาวดวงที่สอง</strong><small>รอยยิ้ม</small><span class="star-cta">แตะเพื่อค้นพบ <b>↗</b></span></button>
+   <button class="star" data-star="2" onclick="showStar(2)"><span class="star-index">03 · DISTANCE</span><span class="star-orbit"><i class="orbit-ring"></i><i class="orbit-satellite"></i><span class="symbol">☾</span></span><strong>ดาวดวงที่สาม</strong><small>ระยะทาง</small><span class="star-cta">แตะเพื่อค้นพบ <b>↗</b></span></button>
+   <button class="star" data-star="3" onclick="showStar(3)"><span class="star-index">04 · PROMISE</span><span class="star-orbit"><i class="orbit-ring"></i><i class="orbit-satellite"></i><span class="symbol">❋</span></span><strong>ดาวดวงที่สี่</strong><small>ความตั้งใจ</small><span class="star-cta">แตะเพื่อค้นพบ <b>↗</b></span></button>
+   <button class="star" data-star="4" onclick="showStar(4)"><span class="star-index">05 · TOMORROW</span><span class="star-orbit"><i class="orbit-ring"></i><i class="orbit-satellite"></i><span class="symbol">✧</span></span><strong>ดาวดวงที่ห้า</strong><small>วันพรุ่งนี้</small><span class="star-cta">แตะเพื่อค้นพบ <b>↗</b></span></button>
+   <button class="star" data-star="5" onclick="showStar(5)"><span class="star-index">06 · OUR NEXT PAGE</span><span class="star-orbit"><i class="orbit-ring"></i><i class="orbit-satellite"></i><span class="symbol">✦</span></span><strong>ดาวดวงสุดท้าย</strong><small>บทต่อไป</small><span class="star-cta">แตะเพื่อค้นพบ <b>↗</b></span></button>
   </div>
-  <div class="star-message" id="starMessage" aria-live="polite">เลือกดาวสักดวงเพื่ออ่านข้อความ</div>
+  <div class="star-message" id="starMessage" aria-live="polite">
+   <div class="star-message-kicker">✧ CONSTELLATION UNLOCKED ✧</div>
+   <h3 id="starMessageTitle">เลือกดาวเพื่อเปิดความทรงจำ</h3>
+   <p id="starMessageText">ทั้งหกดวงมีข้อความเล็ก ๆ ที่ Tsuki อยากบอก Yuri</p>
+  </div>
  </div>
 </section>
 
@@ -531,10 +741,26 @@ body,nav,.hero-card,.panel,.filebox,.letter-paper,.star,.question,.answer,.date-
  <div class="panel">
   <div class="center"><div class="eyebrow">POLAROID MEMORIES</div><h2>ช่วงเวลาที่อยากเก็บไว้</h2><p class="sub">ความทรงจำเล็ก ๆ ที่ Tsuki อยากเก็บไว้กับ Yuri ♡</p></div>
   <div class="polaroids">
-   <div class="polaroid" onclick="openPhoto(this)"><div class="photo"><img src="memory1.webp" alt="ภาพความทรงจำของ Tsuki และ Yuri" loading="lazy"></div><div class="caption">a little moment ♡</div></div>
-   <div class="polaroid" onclick="openPhoto(this)"><div class="photo"><img src="memory2.webp" alt="อีกหนึ่งช่วงเวลาที่อยากเก็บไว้" loading="lazy"></div><div class="caption">one of my favorites</div></div>
-   <div class="polaroid" onclick="openPhoto(this)"><div class="photo"><img src="memory3.webp" alt="ภาพความทรงจำพิเศษของทั้งคู่" loading="lazy"></div><div class="caption">to be continued…</div></div>
+   <article class="polaroid memory-card" data-memory="0">
+    <div class="memory-inner">
+     <div class="memory-face memory-front"><div class="photo" onclick="openPhoto(this.closest('.memory-card'))"><img src="memory1.webp" alt="ภาพความทรงจำของ Tsuki และ Yuri" loading="lazy"><span class="photo-zoom-hint">VIEW PHOTO ↗</span></div><div class="caption">a little moment ♡</div><div class="memory-actions"><button type="button" class="memory-action" onclick="toggleFavorite(event,this)">♡ <span>เก็บไว้</span></button><button type="button" class="memory-action" onclick="flipMemory(event,this)">อ่านความทรงจำ ↻</button></div></div>
+     <div class="memory-face memory-back"><span class="memory-back-kicker">A LITTLE MEMORY · 01</span><span class="memory-back-flower">✿</span><p>ช่วงเวลาธรรมดา ๆ บางช่วง ก็มีความหมายมากพอที่จะอยากเก็บไว้ให้นานที่สุด</p><button type="button" class="memory-action back-action" onclick="flipMemory(event,this)">กลับไปดูภาพ ↻</button></div>
+    </div>
+   </article>
+   <article class="polaroid memory-card" data-memory="1">
+    <div class="memory-inner">
+     <div class="memory-face memory-front"><div class="photo" onclick="openPhoto(this.closest('.memory-card'))"><img src="memory2.webp" alt="อีกหนึ่งช่วงเวลาที่อยากเก็บไว้" loading="lazy"><span class="photo-zoom-hint">VIEW PHOTO ↗</span></div><div class="caption">one of my favorites</div><div class="memory-actions"><button type="button" class="memory-action" onclick="toggleFavorite(event,this)">♡ <span>เก็บไว้</span></button><button type="button" class="memory-action" onclick="flipMemory(event,this)">อ่านความทรงจำ ↻</button></div></div>
+     <div class="memory-face memory-back"><span class="memory-back-kicker">A LITTLE MEMORY · 02</span><span class="memory-back-flower">✧</span><p>บางภาพไม่จำเป็นต้องมีคำอธิบายมากมาย แค่ได้กลับมามอง ก็ชวนให้นึกถึงช่วงเวลานั้น</p><button type="button" class="memory-action back-action" onclick="flipMemory(event,this)">กลับไปดูภาพ ↻</button></div>
+    </div>
+   </article>
+   <article class="polaroid memory-card" data-memory="2">
+    <div class="memory-inner">
+     <div class="memory-face memory-front"><div class="photo" onclick="openPhoto(this.closest('.memory-card'))"><img src="memory3.webp" alt="ภาพความทรงจำพิเศษของทั้งคู่" loading="lazy"><span class="photo-zoom-hint">VIEW PHOTO ↗</span></div><div class="caption">to be continued…</div><div class="memory-actions"><button type="button" class="memory-action" onclick="toggleFavorite(event,this)">♡ <span>เก็บไว้</span></button><button type="button" class="memory-action" onclick="flipMemory(event,this)">อ่านความทรงจำ ↻</button></div></div>
+     <div class="memory-face memory-back"><span class="memory-back-kicker">A LITTLE MEMORY · 03</span><span class="memory-back-flower">❀</span><p>นี่อาจเป็นเพียงบางหน้าของเรื่องราว ยังมีอีกหลายความทรงจำที่รอให้เราได้สร้างต่อไป</p><button type="button" class="memory-action back-action" onclick="flipMemory(event,this)">กลับไปดูภาพ ↻</button></div>
+    </div>
+   </article>
   </div>
+  <div class="gallery-note"><span>♡</span> แตะหัวใจเพื่อเก็บภาพโปรด · กดอ่านเพื่อพลิกการ์ด · แตะภาพเพื่อขยาย</div>
  </div>
 </section>
 
@@ -569,22 +795,93 @@ body,nav,.hero-card,.panel,.filebox,.letter-paper,.star,.question,.answer,.date-
 <footer class="site-footer">Made with care · Yuri × Tsuki · 23 December 2026</footer><div class="creator-credit"><div class="credit-line"><span></span><small>DESIGNED & BUILT WITH CARE</small><span></span></div><div class="credit-title">MADE BY <em>AKA: VELOX</em></div><div class="credit-sub">A little piece of the internet, made with heart.</div></div>
 </div>
 <button class="floating-top" id="topButton" aria-label="กลับขึ้นด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<div class="lightbox" id="lightbox" onclick="closePhoto(event)" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่"><button aria-label="ปิด">×</button><img id="lightboxImage" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+<div class="lightbox" id="lightbox" onclick="closePhoto(event)" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่">
+ <button class="lightbox-close" onclick="closePhoto()" aria-label="ปิด">×</button>
+ <button class="lightbox-prev" onclick="changePhoto(-1)" aria-label="ภาพก่อนหน้า">‹</button>
+ <img id="lightboxImage" src="" alt="">
+ <button class="lightbox-next" onclick="changePhoto(1)" aria-label="ภาพถัดไป">›</button>
+ <div class="lightbox-bottom"><span class="lightbox-caption" id="lightboxCaption"></span><button class="lightbox-favorite" id="lightboxFavorite" onclick="favoriteLightbox(event)">♡ เก็บภาพนี้</button><span class="lightbox-count" id="lightboxCount">01 / 03</span></div>
+</div>
+<div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
 <script>
+const galleryCards=[...document.querySelectorAll('.memory-card')];
+let currentPhotoIndex=0;
 function openPhoto(card){
- const img=card.querySelector('img'),caption=card.querySelector('.caption');
- const box=document.getElementById('lightbox');
+ const target=card?.classList?.contains('memory-card')?card:card?.closest?.('.memory-card');
+ if(!target)return;
+ currentPhotoIndex=galleryCards.indexOf(target);
+ renderLightbox();
+ document.getElementById('lightbox').classList.add('open');
+ document.body.style.overflow='hidden';
+}
+function renderLightbox(){
+ const card=galleryCards[currentPhotoIndex];
+ if(!card)return;
+ const img=card.querySelector('.photo img'),caption=card.querySelector('.caption');
  document.getElementById('lightboxImage').src=img.src;
  document.getElementById('lightboxImage').alt=img.alt;
- document.getElementById('lightboxCaption').textContent=caption?caption.textContent:'';
- box.classList.add('open');document.body.style.overflow='hidden';
+ document.getElementById('lightboxCaption').textContent=caption?.textContent||'';
+ document.getElementById('lightboxCount').textContent=String(currentPhotoIndex+1).padStart(2,'0')+' / '+String(galleryCards.length).padStart(2,'0');
+ const fav=card.dataset.favorite==='true';
+ const btn=document.getElementById('lightboxFavorite');
+ btn.classList.toggle('is-favorite',fav);btn.textContent=fav?'♥ เก็บไว้แล้ว':'♡ เก็บภาพนี้';
+}
+function changePhoto(direction){
+ currentPhotoIndex=(currentPhotoIndex+direction+galleryCards.length)%galleryCards.length;
+ renderLightbox();
+ const image=document.getElementById('lightboxImage');
+ image.animate([{opacity:.35,transform:'scale(.975)'},{opacity:1,transform:'scale(1)'}],{duration:280,easing:'ease-out'});
 }
 function closePhoto(event){
+ if(event && event.target.closest('button'))return;
  if(event && event.target.id==='lightboxImage')return;
  document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();});
+function toggleFavorite(event,button){
+ event.stopPropagation();
+ const card=button.closest('.memory-card');
+ const active=card.dataset.favorite!=='true';
+ card.dataset.favorite=String(active);
+ button.classList.toggle('is-favorite',active);
+ button.innerHTML=active?'♥ <span>เก็บแล้ว</span>':'♡ <span>เก็บไว้</span>';
+ try{localStorage.setItem('yuri-tsuki-favorites',JSON.stringify(galleryCards.map(c=>c.dataset.favorite==='true')))}catch(e){}
+}
+function favoriteLightbox(event){
+ event.stopPropagation();
+ const card=galleryCards[currentPhotoIndex],button=card.querySelector('.memory-action');
+ toggleFavorite(event,button);
+ renderLightbox();
+}
+function flipMemory(event,button){
+ event.stopPropagation();
+ button.closest('.memory-card').classList.toggle('flipped');
+}
+function restoreFavorites(){
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem('yuri-tsuki-favorites')||'[]')}catch(e){}
+ galleryCards.forEach((card,index)=>{
+  if(saved[index]){
+   card.dataset.favorite='true';
+   const button=card.querySelector('.memory-action');
+   if(button){button.classList.add('is-favorite');button.innerHTML='♥ <span>เก็บแล้ว</span>'}
+  }
+ });
+}
+restoreFavorites();
+let touchStartX=0;
+document.getElementById('lightbox').addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+document.getElementById('lightbox').addEventListener('touchend',e=>{
+ const delta=e.changedTouches[0].screenX-touchStartX;
+ if(Math.abs(delta)>55)changePhoto(delta<0?1:-1);
+},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closePhoto();
+ if(document.getElementById('lightbox').classList.contains('open')){
+  if(e.key==='ArrowRight')changePhoto(1);
+  if(e.key==='ArrowLeft')changePhoto(-1);
+ }
+});
 function toggleLetter(){
  const e=document.getElementById('envelope'),p=document.getElementById('letterPaper');
  const opened=e.classList.toggle('open');
@@ -599,10 +896,22 @@ const starNotes=[
  'วันที่ 23 ธันวาคม 2569 เป็นวันที่ผมรวบรวมความกล้ามาถามคำถามนี้',
  'ถ้าพี่พร้อม ผมอยากให้เรื่องราวบทต่อไปมีชื่อของเราสองคนอยู่ด้วยกัน ♡'
 ];
+const starTitles=['จุดเริ่มต้น','รอยยิ้ม','ระยะทาง','ความตั้งใจ','วันพรุ่งนี้','บทต่อไป'];
+const discoveredStars=new Set();
 function showStar(i){
  const box=document.getElementById('starMessage');
- box.textContent=starNotes[i];box.style.display='block';
- document.querySelectorAll('.star').forEach((el,index)=>el.classList.toggle('active',index===i));
+ document.getElementById('starMessageTitle').textContent=starTitles[i];
+ document.getElementById('starMessageText').textContent=starNotes[i];
+ box.style.display='block';
+ box.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.75,.2,1)'});
+ document.querySelectorAll('.star').forEach((el,index)=>{
+  el.classList.toggle('is-discovered',index===i||discoveredStars.has(index));
+  el.classList.toggle('active',index===i);
+ });
+ if(!discoveredStars.has(i)){
+  discoveredStars.add(i);
+  document.getElementById('starCount').textContent=discoveredStars.size;
+ }
 }
 function showAnswer(which){
  document.getElementById('yesAnswer').style.display=which==='yes'?'block':'none';
@@ -666,6 +975,173 @@ setInterval(addSparkle,950);
  toggle.addEventListener('click',()=>{
   applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
  });
+})();
+
+
+/* ===== Two-octave piano keyboard + audio-reactive neon roll ===== */
+(function(){
+ const player=document.getElementById('player');
+ const keysRoot=document.getElementById('pianoKeys');
+ const canvas=document.getElementById('pianoRoll');
+ const status=document.getElementById('pianoStatus');
+ if(!player||!keysRoot||!canvas||!status)return;
+ const ctx=canvas.getContext('2d');
+ const startMidi=60,endMidi=83,whitePitchSet=new Set([0,2,4,5,7,9,11]);
+ const noteNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+ const laneCenters={},keyElements=new Map();
+ let whiteIndex=0;
+ for(let midi=startMidi;midi<=endMidi;midi++){
+  const pitch=midi%12,isWhite=whitePitchSet.has(pitch);
+  const key=document.createElement('button');
+  key.type='button';key.className='piano-key '+(isWhite?'white':'black');
+  key.dataset.midi=String(midi);
+  const octave=Math.floor(midi/12)-1;
+  key.setAttribute('aria-label',noteNames[pitch]+octave);
+  key.innerHTML='<span class="key-label">'+(pitch===0?'C'+octave:'')+'</span>';
+  if(isWhite){
+   key.style.left=(whiteIndex/14*100)+'%';
+   key.style.width=(100/14)+'%';
+   laneCenters[midi]=(whiteIndex+.5)/14;
+   whiteIndex++;
+  }else{
+   key.style.left=(whiteIndex/14*100)+'%';
+   key.style.width=(100/14*.64)+'%';
+   key.style.transform='translateX(-50%)';
+   laneCenters[midi]=whiteIndex/14;
+  }
+  key.addEventListener('pointerdown',()=>playKey(midi,key));
+  keysRoot.appendChild(key);keyElements.set(midi,key);
+ }
+ let audioContext=null,analyser=null,sourceNode=null,frequencyData=null;
+ const lastEnergy=new Map(),lastTrigger=new Map(),fallingNotes=[];
+ let width=0,height=0,raf=0,playing=false,lastFrame=0;
+ function resizeCanvas(){
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  width=rect.width;height=rect.height;
+  canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ new ResizeObserver(resizeCanvas).observe(canvas);resizeCanvas();
+ function ensureAudio(){
+  if(!audioContext){
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)throw new Error('Web Audio API is unavailable');
+   audioContext=new AudioCtx();
+   analyser=audioContext.createAnalyser();
+   analyser.fftSize=8192;analyser.smoothingTimeConstant=.72;
+   frequencyData=new Uint8Array(analyser.frequencyBinCount);
+   sourceNode=audioContext.createMediaElementSource(player);
+   sourceNode.connect(analyser);analyser.connect(audioContext.destination);
+  }
+  if(audioContext.state==='suspended')audioContext.resume();
+  return audioContext;
+ }
+ function playKey(midi,key){
+  try{
+   const ac=ensureAudio(),freq=440*Math.pow(2,(midi-69)/12),now=ac.currentTime;
+   const gain=ac.createGain(),fundamental=ac.createOscillator(),harmonic=ac.createOscillator();
+   fundamental.type='sine';fundamental.frequency.setValueAtTime(freq,now);
+   harmonic.type='sine';harmonic.frequency.setValueAtTime(freq*2.01,now);
+   const harmonicGain=ac.createGain();harmonicGain.gain.setValueAtTime(.13,now);
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.018);
+   gain.gain.exponentialRampToValueAtTime(.035,now+.22);gain.gain.exponentialRampToValueAtTime(.0001,now+1.15);
+   fundamental.connect(gain);harmonic.connect(harmonicGain);harmonicGain.connect(gain);gain.connect(ac.destination);
+   fundamental.start(now);harmonic.start(now);fundamental.stop(now+1.2);harmonic.stop(now+1.2);
+   key.classList.add('is-lit');setTimeout(()=>key.classList.remove('is-lit'),210);
+   spawnNote(midi,175);
+   status.innerHTML='<i></i> เล่นโน้ต '+noteNames[midi%12]+(Math.floor(midi/12)-1);
+  }catch(error){status.innerHTML='<i></i> เบราว์เซอร์นี้ไม่รองรับเสียงเปียโนทดลอง';}
+ }
+ function spawnNote(midi,energy){
+  fallingNotes.push({midi,y:-8,length:38+energy*.28,speed:1.05+energy/130,alpha:.72+energy/900});
+  if(fallingNotes.length>60)fallingNotes.shift();
+ }
+ function readTrack(){
+  if(!analyser||!frequencyData||player.paused||player.ended)return;
+  analyser.getByteFrequencyData(frequencyData);
+  const sampleRate=audioContext.sampleRate,binHz=sampleRate/analyser.fftSize,now=performance.now();
+  for(let midi=startMidi;midi<=endMidi;midi++){
+   const freq=440*Math.pow(2,(midi-69)/12),bin=Math.round(freq/binHz);
+   let sum=0,count=0;
+   for(let b=Math.max(0,bin-1);b<=Math.min(frequencyData.length-1,bin+1);b++){sum+=frequencyData[b];count++;}
+   const energy=count?sum/count:0,previous=lastEnergy.get(midi)||0;
+   if(energy>77 && (previous<=77 || now-(lastTrigger.get(midi)||0)>330)){
+    spawnNote(midi,energy);lastTrigger.set(midi,now);
+   }
+   lastEnergy.set(midi,energy);
+   const key=keyElements.get(midi);
+   if(key){
+    if(energy>48){key.classList.add('is-lit');key.style.setProperty('--key-energy',Math.min(1,energy/180))}
+    else{key.classList.remove('is-lit');key.style.removeProperty('--key-energy')}
+   }
+  }
+ }
+ function draw(time=0){
+  const delta=Math.min(34,time-(lastFrame||time));lastFrame=time;
+  ctx.clearRect(0,0,width,height);
+  // Lanes and a luminous landing line.
+  for(let midi=startMidi;midi<=endMidi;midi++){
+   const x=laneCenters[midi]*width;
+   ctx.strokeStyle=(midi%12===0)?'rgba(218,190,255,.12)':'rgba(196,164,230,.055)';
+   ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();
+  }
+  const landing=height-10;
+  const edge=ctx.createLinearGradient(0,landing-8,0,landing+5);
+  edge.addColorStop(0,'rgba(206,163,255,0)');edge.addColorStop(1,'rgba(206,163,255,.42)');
+  ctx.fillStyle=edge;ctx.fillRect(0,landing-8,width,13);
+  if(playing)readTrack();
+  for(let i=fallingNotes.length-1;i>=0;i--){
+   const n=fallingNotes[i];n.y+=n.speed*(delta/16.67);
+   const x=laneCenters[n.midi]*width;
+   const trail=Math.min(n.length,n.y+8);
+   const grad=ctx.createLinearGradient(x,n.y-trail,x,n.y+5);
+   grad.addColorStop(0,'rgba(183,137,255,0)');
+   grad.addColorStop(.48,'rgba(196,149,255,'+(n.alpha*.45)+')');
+   grad.addColorStop(1,'rgba(255,222,255,'+(n.alpha)+')');
+   ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#c997ff';ctx.strokeStyle=grad;ctx.lineWidth=(n.midi%12===1||n.midi%12===3||n.midi%12===6||n.midi%12===8||n.midi%12===10)?4:5;
+   ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,n.y-trail);ctx.lineTo(x,n.y+2);ctx.stroke();
+   ctx.fillStyle='#fff0ff';ctx.shadowBlur=22;ctx.beginPath();ctx.arc(x,n.y+2,2.2,0,Math.PI*2);ctx.fill();ctx.restore();
+   if(n.y>height+35)fallingNotes.splice(i,1);
+  }
+  raf=requestAnimationFrame(draw);
+ }
+ function startVisualizer(){
+  try{
+   ensureAudio();playing=true;status.classList.add('playing');
+   status.innerHTML='<i></i> แสงโน้ตตอบสนองตามเสียงเพลง';
+  }catch(error){
+   playing=false;status.classList.remove('playing');
+   status.innerHTML='<i></i> กดคีย์เปียโนด้านล่างเพื่อทดลองเล่น';
+  }
+  if(!raf)raf=requestAnimationFrame(draw);
+ }
+ player.addEventListener('play',startVisualizer);
+ player.addEventListener('pause',()=>{playing=false;status.classList.remove('playing');status.innerHTML='<i></i> หยุดชั่วคราว · แตะคีย์เพื่อเล่นต่อ';});
+ player.addEventListener('ended',()=>{playing=false;status.classList.remove('playing');});
+ keysRoot.addEventListener('keydown',e=>{
+  if(e.key===' '||e.key==='Enter'){const key=e.target.closest('.piano-key');if(key){e.preventDefault();playKey(Number(key.dataset.midi),key)}}
+ });
+ if(!raf)raf=requestAnimationFrame(draw);
+})();
+ 
+/* ===== Cursor aura and sparkle trail for mouse users ===== */
+(function(){
+ const aura=document.getElementById('cursorAura');
+ if(!aura||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let last=0,shown=false;
+ addEventListener('pointermove',e=>{
+  aura.style.left=e.clientX+'px';aura.style.top=e.clientY+'px';
+  if(!shown){aura.classList.add('visible');shown=true}
+  const now=performance.now();
+  if(now-last>48){
+   const particle=document.createElement('span');particle.className='mouse-spark';
+   particle.textContent=Math.random()>.5?'✧':'·';
+   particle.style.left=e.clientX+'px';particle.style.top=e.clientY+'px';
+   particle.style.fontSize=(9+Math.random()*10)+'px';
+   document.body.appendChild(particle);setTimeout(()=>particle.remove(),800);last=now;
+  }
+ },{passive:true});
+ addEventListener('pointerleave',()=>{aura.classList.remove('visible');shown=false});
 })();
 
 </script>
