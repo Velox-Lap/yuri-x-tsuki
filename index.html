@@ -643,6 +643,47 @@ body[data-theme="dark"] .gallery-note{color:#b7a5ca}
  .mouse-spark,.cursor-aura{display:none!important}
 }
 
+
+/* ===== Three Man Down score video player ===== */
+video#player{
+ display:block;position:relative;left:auto;bottom:auto;transform:none;
+ width:100%;max-width:100%;height:auto;max-height:440px;aspect-ratio:16/9;
+ object-fit:contain;background:#100b18;border:1px solid #d9c9ef;
+ border-radius:18px;margin-top:14px;box-shadow:0 14px 34px #4f376b2b;
+}
+body[data-theme="dark"] video#player{border-color:#59446e;box-shadow:0 16px 38px #0007}
+.filebox .note{margin-top:9px}
+.score-sync{margin-top:22px;padding:clamp(14px,3vw,22px);border-radius:24px;background:linear-gradient(145deg,#171225,#251832 65%,#30203f);border:1px solid #80649d66;color:#f5edff;box-shadow:0 20px 48px #3d28572b,inset 0 1px 0 #ffffff20;overflow:hidden}
+.score-sync-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.score-sync-head>div{display:grid;gap:5px;text-align:left}
+.score-sync-head strong{font-family:Georgia,serif;font-size:1.1rem;color:#fff}
+.score-sync-head small{font-size:.65rem;line-height:1.5;color:#ad9cbe}
+.score-measure{font-size:.65rem;color:#e4d6fa;padding:7px 10px;border-radius:99px;border:1px solid #9e82c366;background:#ffffff0b;white-space:nowrap}
+.score-tabs{display:flex;gap:8px;margin:15px 0 10px}
+.score-tab,.score-arrow{border:1px solid #9278b466;border-radius:99px;background:#ffffff0c;color:#d8c8ed;padding:8px 13px;font-size:.62rem;letter-spacing:.1em;transition:.2s}
+.score-tab.active,.score-tab:hover,.score-arrow:hover{background:#a77fdb;color:#21152f;border-color:#dabfff;box-shadow:0 0 17px #a879dd66}
+.score-sheet-frame{position:relative;max-height:560px;overflow:auto;border-radius:13px;background:#fff;box-shadow:0 7px 24px #0006;border:1px solid #d7c8e9}
+.score-sheet-frame img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.score-laser{position:absolute;z-index:2;left:0;right:0;top:0;height:4px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#a85aff 12%,#fff 50%,#b877ff 85%,transparent);
+ box-shadow:0 0 12px 3px #c28cff,0 0 30px 8px #914eea77;opacity:0;transition:top .35s ease,opacity .25s}
+.score-laser.active{opacity:1}
+.score-controls{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:12px}
+.score-controls span{font-size:.65rem;color:#cbbbdc;letter-spacing:.08em}
+.score-sync-progress{height:3px;margin-top:12px;border-radius:99px;background:#ffffff20;overflow:hidden}
+.score-sync-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#a878e0,#f1d0ff);box-shadow:0 0 10px #d5a4ff;transition:width .25s}
+.score-footnote{margin:11px 0 0;color:#ab9bbd;font-size:.63rem;line-height:1.7}
+body[data-theme="dark"] .score-sync{border-color:#765795}
+@media(max-width:650px){
+ video#player{max-height:290px;border-radius:13px}
+ .score-sync{padding:13px;border-radius:19px}
+ .score-sync-head{align-items:flex-start;flex-direction:column}
+ .score-measure{align-self:flex-end}
+ .score-tabs{gap:5px}.score-tab{flex:1;padding:8px 6px;font-size:.57rem}
+ .score-controls{gap:5px}.score-arrow{padding:8px 9px;font-size:.58rem}
+ .score-sheet-frame{max-height:58vh}
+}
+
 </style>
 </head>
 <body>
@@ -687,17 +728,17 @@ body[data-theme="dark"] .gallery-note{color:#b7a5ca}
  <div class="panel">
   <div class="music">
    <div class="music-icon">♫</div>
-   <div><div class="eyebrow">OUR LITTLE SOUNDTRACK</div><h2 style="margin:2px 0">เพลงที่อยากให้เธอฟัง</h2><div class="note">Piano — ทำนองเบา ๆ สำหรับช่วงเวลานี้</div></div>
+   <div><div class="eyebrow">OUR LITTLE SOUNDTRACK</div><h2 style="margin:2px 0">เพลงที่อยากให้เธอฟัง</h2><div class="note">Piano cover · เพลงรัก — Three Man Down</div></div>
   </div>
   <div class="filebox">
    <strong>Our Special Song ♡</strong>
-   <p class="note">The Language of Love — Elen Lackner</p>
-   <audio id="player" controls loop preload="metadata">
-    <source src="elenlackner-the-language-of-love-music-and-piano-by-elen-lackner-20830.mp3" type="audio/mpeg">
-    เบราว์เซอร์ไม่รองรับการเล่นเสียง
-   </audio>
-   <div class="note">กดเล่นเพื่อฟังเพลงระหว่างอ่านเรื่องราว ♡</div>
-   <div class="note" id="audioStatus">The Language of Love · Elen Lackner</div>
+   <p class="note">เพลงรัก — Three Man Down</p>
+   <video id="player" controls loop playsinline preload="metadata" poster="PAINO1.png">
+    <source src="%5B%E0%B9%82%E0%B8%99%E0%B9%89%E0%B8%95%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B8%A2%E0%B9%82%E0%B8%99%5D%20%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%20-%20Three%20Man%20Down.mp4" type="video/mp4">
+    เบราว์เซอร์ไม่รองรับการเล่นวิดีโอ
+   </video>
+   <div class="note">กดเล่นวิดีโอเพื่อฟังเพลงและดูการเล่นเปียโนระหว่างอ่านเรื่องราว ♡</div>
+   <div class="note" id="audioStatus">เพลงรัก · Three Man Down</div>
    <div class="piano-console">
     <div class="piano-console-head">
      <div><span class="piano-kicker">LIVE PIANO VISUALIZER</span><strong>Notes in the air</strong></div>
@@ -711,7 +752,30 @@ body[data-theme="dark"] .gallery-note{color:#b7a5ca}
      <div class="piano-keyboard-label"><span>แตะคีย์เพื่อเล่นโน้ต</span><span>2 OCTAVES · C4 — B5</span></div>
      <div class="piano-keys" id="pianoKeys" aria-label="เปียโนเสมือนสองอ็อกเทฟ"></div>
     </div>
-    <div class="piano-footnote">เมื่อเปิดเพลง แสงโน้ตจะตอบสนองตามย่านความถี่ของเสียงเพลง · แตะคีย์เพื่อทดลองเล่นเสียงเปียโนสั้น ๆ</div>
+    <div class="piano-footnote">เมื่อเล่นวิดีโอ แสงโน้ตจะตอบสนองตามเสียงเปียโนจริง · แตะคีย์เพื่อทดลองเล่นโน้ต</div>
+   </div>
+
+   <div class="score-sync" id="scoreSync">
+    <div class="score-sync-head">
+     <div><span class="piano-kicker">FOLLOW THE ORIGINAL SCORE</span><strong>โน้ตเพลงรัก · Three Man Down</strong><small>แสดงภาพโน้ตที่คุณอัปโหลด และเปลี่ยนหน้าตามความคืบหน้าวิดีโอ</small></div>
+     <span class="score-measure" id="scoreMeasure">พร้อมเล่น</span>
+    </div>
+    <div class="score-tabs" role="group" aria-label="เลือกหน้าโน้ตเพลง">
+     <button type="button" class="score-tab active" data-score-page="0">PAGE 01</button>
+     <button type="button" class="score-tab" data-score-page="1">PAGE 02</button>
+     <button type="button" class="score-tab" data-score-page="2">PAGE 03</button>
+    </div>
+    <div class="score-sheet-frame">
+     <div class="score-laser" id="scoreLaser"></div>
+     <img id="scoreSheet" src="PAINO1.png" alt="โน้ตเปียโน เพลงรัก Three Man Down หน้า 1" loading="lazy">
+    </div>
+    <div class="score-controls">
+     <button type="button" class="score-arrow" id="scorePrev">← หน้าก่อน</button>
+     <span id="scorePageLabel">หน้า 1 จาก 3</span>
+     <button type="button" class="score-arrow" id="scoreNext">หน้าถัดไป →</button>
+    </div>
+    <div class="score-sync-progress"><span id="scoreSyncFill"></span></div>
+    <p class="score-footnote">ภาพโน้ตต้นฉบับใช้เป็นแผ่นอ้างอิง · Piano Roll ด้านบนตอบสนองกับเสียงจากวิดีโอแบบเรียลไทม์</p>
    </div>
   </div>
  </div>
@@ -1142,6 +1206,59 @@ setInterval(addSparkle,950);
   }
  },{passive:true});
  addEventListener('pointerleave',()=>{aura.classList.remove('visible');shown=false});
+})();
+
+
+/* ===== Score page follows the music video timeline ===== */
+(function(){
+ const player=document.getElementById('player');
+ const sheet=document.getElementById('scoreSheet');
+ if(!player||!sheet)return;
+ const pages=[
+  {src:'PAINO1.png',alt:'โน้ตเปียโน เพลงรัก Three Man Down หน้า 1',from:1,to:29,limit:.475},
+  {src:'PAINO2.png',alt:'โน้ตเปียโน เพลงรัก Three Man Down หน้า 2',from:30,to:53,limit:.869},
+  {src:'PAINO3.png',alt:'โน้ตเปียโน เพลงรัก Three Man Down หน้า 3',from:54,to:61,limit:1}
+ ];
+ const tabs=[...document.querySelectorAll('[data-score-page]')];
+ const laser=document.getElementById('scoreLaser');
+ const measure=document.getElementById('scoreMeasure');
+ const label=document.getElementById('scorePageLabel');
+ const fill=document.getElementById('scoreSyncFill');
+ let selected=0,manual=false;
+ function setPage(index,follow=false){
+  selected=Math.max(0,Math.min(2,index));
+  sheet.src=pages[selected].src;sheet.alt=pages[selected].alt;
+  tabs.forEach((tab,i)=>tab.classList.toggle('active',i===selected));
+  label.textContent='หน้า '+(selected+1)+' จาก 3';
+  if(!follow)manual=true;
+ }
+ tabs.forEach((tab)=>tab.addEventListener('click',()=>setPage(Number(tab.dataset.scorePage))));
+ document.getElementById('scorePrev')?.addEventListener('click',()=>setPage(selected-1));
+ document.getElementById('scoreNext')?.addEventListener('click',()=>setPage(selected+1));
+ player.addEventListener('timeupdate',()=>{
+  const duration=player.duration||0,progress=duration?player.currentTime/duration:0;
+  const measureNumber=duration?Math.min(61,Math.max(1,Math.floor(progress*61)+1)):1;
+  let pageIndex=measureNumber<=29?0:measureNumber<=53?1:2;
+  if(!manual||!player.paused)setPage(pageIndex,true);
+  const currentPage=pages[pageIndex];
+  measure.textContent='MEASURE '+String(measureNumber).padStart(2,'0')+' / 61';
+  fill.style.width=(progress*100)+'%';
+  // Move a restrained laser highlight down the displayed page as playback progresses.
+  if(pageIndex===selected){
+   const pageProgress=(measureNumber-currentPage.from)/Math.max(1,currentPage.to-currentPage.from+1);
+   laser.style.top=(Math.max(.04,Math.min(.94,pageProgress)) * 100)+'%';
+   laser.classList.add('active');
+  }
+ });
+ player.addEventListener('loadedmetadata',()=>{
+  if(Number.isFinite(player.duration)){
+   measure.textContent='พร้อมเล่น · '+Math.round(player.duration)+' วินาที';
+  }
+ });
+ player.addEventListener('play',()=>{manual=false;});
+ player.addEventListener('seeked',()=>{manual=false;});
+ player.addEventListener('pause',()=>{});
+ setPage(0,true);
 })();
 
 </script>
