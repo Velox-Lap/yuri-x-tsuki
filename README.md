@@ -8,13 +8,15 @@ A responsive, single-page romantic proposal website.
 - `memory1.webp` — photo 1
 - `memory2.webp` — photo 2
 - `memory3.webp` — photo 3
-- `love.mp3` — **add the actual music file here** (not included yet)
+- `[โน้ตเปียโน] เพลงรัก - Three Man Down.mp4` — music playback source (MP4 with audio)
 
 ## Run locally
 Open `index.html` in a browser. For best results, use a local web server or GitHub Pages.
 
 ## Music note
-The uploaded file named `music test - shiro.html` was an Instagram messages page export, not an audio file. The page is therefore configured to play `love.mp3`, but that file must be added separately.
+- The MP4 is used as the soundtrack. The video element is hidden; the page shows a compact music player only.
+- The page attempts audible autoplay when it opens. Browsers may block autoplay with sound, so the visitor can tap Play; the first interaction anywhere on the page also retries playback.
+- Piano-roll visuals, keyboard simulation, and sheet-music display have been removed.
 
 ## Publish on GitHub Pages
 1. Create a new public repository named `yuri-x-tsuki`.
@@ -29,6 +31,6 @@ The website is separated into three maintainable files:
 
 - `index.html` — page structure and content.
 - `style.css` — all themes, layout, responsive styles, and animations.
-- `script.js` — piano visualizer, media controls, theme switch, stars, gallery interactions, and other behavior.
+- `script.js` — music controls and autoplay attempt, theme switch, stars, gallery interactions, and other behavior.
 
-Keep these three files in the repository root, beside the image, score, and video assets. The HTML loads `style.css` and `script.js` using relative paths.
+Keep these three files in the repository root, beside the image and video assets. The HTML loads `style.css` and `script.js` using relative paths.
