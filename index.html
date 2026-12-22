@@ -213,12 +213,252 @@ body{background-size:160% 160%;animation:lavender-drift 24s ease-in-out infinite
  .btn:after,.music-icon:after{display:none}
 }
 
+
+/* =========================================================
+   SIGNATURE EDITION — Lavender Daylight / Midnight Garden
+   ========================================================= */
+:root{
+ --surface:rgba(255,255,255,.78);
+ --surface-strong:rgba(255,255,255,.93);
+ --surface-soft:#faf7ff;
+ --border-soft:#e8def5;
+ --text-main:#302442;
+ --text-muted:#796d8c;
+ --accent:#8061b5;
+ --accent-strong:#54377f;
+ --accent-soft:#e9e0fb;
+ --shadow-soft:0 22px 70px rgba(68,45,104,.11);
+ --night:#110d1c;
+}
+html{scroll-padding-top:90px}
+body{
+ isolation:isolate;
+ color:var(--text-main);
+ background:
+   radial-gradient(ellipse at 50% -10%,rgba(217,199,247,.9),transparent 42%),
+   radial-gradient(ellipse at 0% 55%,rgba(244,225,246,.68),transparent 34%),
+   radial-gradient(ellipse at 100% 78%,rgba(222,210,247,.7),transparent 33%),
+   linear-gradient(160deg,#fff 0%,#fbf8ff 46%,#f0e9fb 100%);
+ background-size:140% 140%;
+ animation:lavender-atmosphere 30s ease-in-out infinite alternate;
+ transition:background-color .5s,color .5s;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background-image:radial-gradient(#9f84c8 0.7px,transparent .7px);
+ background-size:25px 25px;
+ mask-image:linear-gradient(to bottom,black,transparent 92%);
+}
+::selection{background:#d9c8f3;color:#38234f}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#f5f0fb}
+::-webkit-scrollbar-thumb{background:linear-gradient(#c5b1e7,#9275c8);border:3px solid #f5f0fb;border-radius:99px}
+.wrap{width:min(1040px,91%)}
+nav{
+ height:70px;margin:0 -18px;padding:0 18px;
+ background:rgba(255,255,255,.63);border:1px solid rgba(255,255,255,.72);
+ border-top:0;border-radius:0 0 22px 22px;box-shadow:0 10px 35px rgba(70,49,105,.045);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+.brand{font-size:.9rem;letter-spacing:.13em}
+.nav-tools{display:flex;align-items:center;gap:9px}
+.theme-toggle{
+ display:inline-flex;align-items:center;gap:7px;border:1px solid #e6dcf2;border-radius:99px;
+ padding:8px 12px;background:#fff9;color:#6a4c98;font-size:.76rem;font-weight:700;
+ transition:transform .25s,background .3s,box-shadow .3s;
+}
+.theme-toggle:hover{transform:translateY(-2px);background:#fff;box-shadow:0 7px 20px #70539b20}
+#themeIcon{font-size:1.05rem;line-height:1}
+.date-pill{font-size:.76rem;letter-spacing:.04em}
+.hero{min-height:calc(96svh - 70px);padding:38px 0 78px;position:relative}
+.hero-card{
+ max-width:850px;border-radius:38px;padding:clamp(34px,7vw,82px) 28px;
+ background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(250,246,255,.78));
+ border:1px solid rgba(255,255,255,.96);
+ box-shadow:0 35px 110px rgba(76,51,116,.15),inset 0 1px 0 white;
+}
+.hero-card:before,.hero-card:after{font-size:3rem;color:#b9a0e5;text-shadow:0 0 24px #c5b0e8}
+.hero-image{
+ width:min(230px,48vw);border-radius:30px;border:6px solid rgba(255,255,255,.95);
+ outline:1px solid #e1d5f2;box-shadow:0 22px 55px rgba(66,43,104,.24),0 0 0 12px rgba(222,208,245,.24);
+}
+.eyebrow{font-size:.69rem;letter-spacing:.25em}
+h1{font-size:clamp(3rem,10vw,6rem);line-height:.98;margin:19px 0 18px}
+h2{font-size:clamp(1.8rem,5vw,2.65rem);letter-spacing:-.025em}
+.sub{font-size:1rem}
+.hero .sub{max-width:540px}
+.hero-scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;margin:34px auto 0;color:#9a87b4}
+.hero-scroll-cue span{display:block;width:20px;height:32px;border:1px solid #bca8d9;border-radius:99px;position:relative}
+.hero-scroll-cue span:after{content:"";position:absolute;width:3px;height:7px;left:7px;top:6px;border-radius:4px;background:#896bb8;animation:scroll-dot 1.5s ease-in-out infinite}
+.hero-scroll-cue small{font-size:.58rem;letter-spacing:.22em}
+section{padding:38px 0 56px}
+.panel{
+ border-radius:34px;padding:clamp(25px,5vw,52px);
+ background:var(--surface);border:1px solid rgba(255,255,255,.9);
+ box-shadow:var(--shadow-soft),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.panel:before{left:15%;right:15%;background:linear-gradient(90deg,transparent,#d6c4ed,transparent)}
+section:nth-of-type(even) .panel{background:linear-gradient(145deg,rgba(255,255,255,.87),rgba(250,246,255,.74))}
+.rule{width:88px;height:2px;box-shadow:0 0 12px #c8b5e8}
+.btn{padding:14px 27px;letter-spacing:.015em}
+.envelope{width:min(330px,80vw);height:200px}
+.env-back{background:linear-gradient(145deg,#e5d9f7,#cbb8eb)}
+.env-front{background:linear-gradient(145deg,#d9c9f0,#bda7e2)}
+.env-flap{background:linear-gradient(145deg,#f2edfb,#e2d6f5)}
+.seal{background:linear-gradient(145deg,#a78bd4,#7654b5);box-shadow:0 4px 15px #634c8b50}
+.letter-paper{border-radius:24px;box-shadow:0 17px 45px rgba(76,55,114,.1);padding:clamp(22px,4vw,34px)}
+.music-icon{width:66px;height:66px;border-radius:22px}
+.filebox{border-radius:23px;padding:20px}
+.stars{gap:16px}
+.star{border-radius:23px;min-height:145px;padding:19px 12px}
+.star strong{font-size:.96rem}
+.star-message{border-radius:22px;padding:22px;box-shadow:0 12px 30px #70539b12}
+.polaroids{gap:21px}
+.polaroid{padding:12px 12px 18px;border-radius:8px}
+.photo{height:250px;border-radius:4px}
+.caption{font-size:1rem;padding-top:15px}
+.question{border-radius:38px;padding-top:clamp(35px,7vw,66px);padding-bottom:clamp(35px,7vw,66px)}
+.big-heart{font-size:3.5rem}
+.actions{gap:14px}
+.answer{border-radius:24px;padding:26px}
+.site-footer{padding:26px 0 12px}
+.creator-credit{
+ position:relative;text-align:center;margin:5px auto 0;padding:36px 16px 64px;
+ overflow:hidden;border-top:1px solid rgba(177,153,213,.35);
+}
+.creator-credit:before{
+ content:"";position:absolute;width:min(580px,90vw);height:180px;left:50%;top:0;transform:translateX(-50%);
+ background:radial-gradient(ellipse,rgba(188,162,229,.2),transparent 70%);pointer-events:none;
+}
+.credit-line{display:flex;align-items:center;justify-content:center;gap:13px;color:#a18dbb}
+.credit-line span{width:42px;height:1px;background:linear-gradient(90deg,transparent,#baa5da)}
+.credit-line span:last-child{transform:rotate(180deg)}
+.credit-line small{font-size:.59rem;letter-spacing:.28em}
+.credit-title{
+ position:relative;margin-top:15px;font-family:Georgia,serif;font-size:clamp(2rem,7vw,4.8rem);
+ font-weight:700;letter-spacing:.045em;line-height:1.12;
+ color:#4b3769;text-shadow:0 7px 22px rgba(128,97,181,.15);
+}
+.credit-title em{font-style:normal;display:block;font-size:1.12em;letter-spacing:.09em;
+ background:linear-gradient(100deg,#67499b,#ac8bd4 48%,#7653aa);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.credit-sub{margin-top:13px;color:#9a8aaa;font-family:Georgia,serif;font-size:.92rem;font-style:italic;letter-spacing:.04em}
+.floating-top{width:48px;height:48px;font-size:1.15rem;backdrop-filter:blur(12px)}
+.lightbox{cursor:zoom-out}
+.lightbox img{border:1px solid #ffffff35}
+.reveal{filter:blur(3px)}
+.reveal.visible{filter:blur(0)}
+@keyframes lavender-atmosphere{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+@keyframes scroll-dot{0%{opacity:0;transform:translateY(0)}35%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* Midnight Lavender mode */
+body[data-theme="dark"]{
+ --text-main:#f0e9fb;--text-muted:#b7a9ca;--surface:rgba(31,23,46,.78);
+ --surface-strong:rgba(35,26,52,.95);--surface-soft:#21182e;--border-soft:#49375f;
+ --accent:#c5a9f2;--accent-strong:#e3d4ff;--accent-soft:#3a2a52;
+ --shadow-soft:0 24px 75px rgba(0,0,0,.34);
+ color:var(--text-main);color-scheme:dark;
+ background:
+  radial-gradient(ellipse at 50% -12%,rgba(87,58,126,.6),transparent 43%),
+  radial-gradient(ellipse at 0% 55%,rgba(63,43,84,.55),transparent 35%),
+  radial-gradient(ellipse at 100% 76%,rgba(45,38,83,.55),transparent 35%),
+  linear-gradient(155deg,#0e0a17 0%,#171023 49%,#21152e 100%);
+}
+body[data-theme="dark"]:after{opacity:.18;background-image:radial-gradient(#c9b2ec .7px,transparent .7px)}
+body[data-theme="dark"] nav{background:rgba(19,13,29,.74);border-color:#49375a;box-shadow:0 10px 35px #0004}
+body[data-theme="dark"] .brand{color:#e6d9fa}
+body[data-theme="dark"] .nav-links a{color:#b9a8d2}
+body[data-theme="dark"] .nav-links a:hover{background:#362647;color:#fff}
+body[data-theme="dark"] .date-pill{background:#241a32c9;border-color:#4a385d;color:#d5c4ed}
+body[data-theme="dark"] .theme-toggle{background:#2b203b;border-color:#58436f;color:#e5d8fa}
+body[data-theme="dark"] .theme-toggle:hover{background:#39294d}
+body[data-theme="dark"] .hero-card{
+ background:linear-gradient(145deg,rgba(39,28,56,.94),rgba(24,18,37,.88));
+ border-color:#59446f;box-shadow:0 35px 100px #0007,inset 0 1px 0 #ffffff16;
+}
+body[data-theme="dark"] .hero-image{border-color:#2b203b;outline-color:#6a5186;box-shadow:0 20px 55px #0008,0 0 0 12px #8e70b522}
+body[data-theme="dark"] h1{background:linear-gradient(110deg,#f1e8ff,#c4a7ef 52%,#f0c8e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-theme="dark"] h2,body[data-theme="dark"] h3{color:#eee5fb}
+body[data-theme="dark"] .eyebrow{color:#cbb2f2}
+body[data-theme="dark"] .sub,body[data-theme="dark"] .note{color:#b8a9cc}
+body[data-theme="dark"] .panel{
+ background:linear-gradient(145deg,rgba(36,27,52,.88),rgba(26,20,40,.84));
+ border-color:#49375f;box-shadow:0 22px 65px #0005,inset 0 1px 0 #ffffff0d;
+}
+body[data-theme="dark"] section:nth-of-type(even) .panel{background:linear-gradient(145deg,rgba(43,31,62,.9),rgba(27,20,41,.87))}
+body[data-theme="dark"] .panel:before{background:linear-gradient(90deg,transparent,#8066a6,transparent)}
+body[data-theme="dark"] .rule{background:linear-gradient(90deg,#71558f,#c7a9e8,#71558f)}
+body[data-theme="dark"] .env-back{background:linear-gradient(145deg,#594274,#352744)}
+body[data-theme="dark"] .env-front{background:linear-gradient(145deg,#49365f,#2e2340)}
+body[data-theme="dark"] .env-flap{background:linear-gradient(145deg,#80669e,#533e6b)}
+body[data-theme="dark"] .seal{background:linear-gradient(145deg,#b99be6,#7654b5)}
+body[data-theme="dark"] .letter-paper{background:#21182f;border-color:#55416a;box-shadow:0 17px 45px #0005}
+body[data-theme="dark"] .letter-paper p{color:#e1d5f0}
+body[data-theme="dark"] .music-icon{background:linear-gradient(145deg,#392a4e,#241a34);color:#d7c1f3}
+body[data-theme="dark"] .filebox{background:linear-gradient(145deg,#241a34,#1b1428);border-color:#55416a}
+body[data-theme="dark"] audio{filter:invert(.88) hue-rotate(220deg) saturate(.7);opacity:.92}
+body[data-theme="dark"] .star{background:linear-gradient(145deg,#30223f,#21182f);border-color:#4c385f;color:#eee4fc;box-shadow:0 9px 24px #0003}
+body[data-theme="dark"] .star small{color:#b8a8ce}
+body[data-theme="dark"] .star .symbol{color:#d1b5fa;text-shadow:0 0 16px #a983df}
+body[data-theme="dark"] .star.active{background:linear-gradient(145deg,#49345f,#2c203e);border-color:#b697e2}
+body[data-theme="dark"] .star-message{background:#2b203b;border-color:#58436e;color:#e0d2f2}
+body[data-theme="dark"] .polaroid{background:#f5effb;border-color:#fff;box-shadow:0 14px 32px #0006}
+body[data-theme="dark"] .caption{color:#5b4774}
+body[data-theme="dark"] .question{background:radial-gradient(circle at 50% 0%,#4a365e 0%,transparent 55%),linear-gradient(135deg,#30213f,#24182f 70%,#382343)}
+body[data-theme="dark"] .answer{background:#21182f;border-color:#55416a;color:#e4d8f3;box-shadow:0 14px 35px #0005}
+body[data-theme="dark"] .btn.alt{background:#3b2b50;color:#ebdefb}
+body[data-theme="dark"] .btn.ghost{color:#d8c2f5;border-color:#6a5480}
+body[data-theme="dark"] .floating-top{background:#2b203bdc;border-color:#624b79;color:#e7d9fa}
+body[data-theme="dark"] .lightbox{background:rgba(6,3,12,.94)}
+body[data-theme="dark"] .site-footer{color:#b5a5cb}
+body[data-theme="dark"] .creator-credit{border-color:#49375f}
+body[data-theme="dark"] .creator-credit:before{background:radial-gradient(ellipse,rgba(159,119,209,.2),transparent 70%)}
+body[data-theme="dark"] .credit-line{color:#a995c6}
+body[data-theme="dark"] .credit-line span{background:linear-gradient(90deg,transparent,#81649f)}
+body[data-theme="dark"] .credit-title{color:#f2e9ff;text-shadow:0 7px 25px #8f6dbb44}
+body[data-theme="dark"] .credit-title em{background:linear-gradient(100deg,#d5b8ff,#f1d0f0 48%,#ad8ce3);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-theme="dark"] .credit-sub{color:#aa98bf}
+body[data-theme="dark"] ::selection{background:#7654a5;color:#fff}
+body[data-theme="dark"] ::-webkit-scrollbar-track{background:#171020}
+body[data-theme="dark"] ::-webkit-scrollbar-thumb{background:linear-gradient(#9c80c5,#594176);border-color:#171020}
+
+/* Dark / light transitions and polish */
+body,nav,.hero-card,.panel,.filebox,.letter-paper,.star,.question,.answer,.date-pill,.theme-toggle,.creator-credit{
+ transition:background .45s ease,color .35s ease,border-color .4s ease,box-shadow .4s ease;
+}
+@media(max-width:700px){
+ nav{margin:0 -5%;padding:0 5%;height:62px;border-radius:0 0 16px 16px}
+ .nav-links{gap:0}.nav-links a{font-size:.68rem;padding:7px 6px}
+ .brand{font-size:.72rem;letter-spacing:.08em}
+ .theme-toggle{padding:8px 10px}.theme-label{display:none}
+ .date-pill{font-size:.65rem;padding:6px 8px}
+ .hero{min-height:82svh;padding-top:28px}
+ .hero-card{border-radius:28px}
+ section{padding:25px 0 38px}
+ .panel{border-radius:25px}
+ .photo{height:clamp(230px,76vw,360px)}
+ .creator-credit{padding:30px 12px 48px}
+}
+@media(max-width:390px){
+ .nav-links a:nth-child(2){display:none}
+ .brand{font-size:.67rem}
+ .date-pill{display:none}
+ .theme-toggle{margin-left:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important}
+ .hero-scroll-cue span:after{animation:none}
+ .hero-card,.hero-image,.hero .eyebrow,.hero h1,.hero .sub,.hero .btn,.envelope,.seal,.music-icon,.star,.star .symbol,.polaroid,.big-heart,.btn:after{animation:none!important}
+ .reveal{filter:none;opacity:1;transform:none;transition:none}
+}
+
 </style>
 </head>
 <body>
 <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
 <div class="wrap">
-<nav><div class="brand">✧ YURI × TSUKI</div><div class="nav-links"><a href="#secret">Letter</a><a href="#memories">Stars</a><a href="#photos">Photos</a><a href="#question">♡</a></div><div class="date-pill">23 · 12 · 2026</div></nav>
+<nav><div class="brand">✧ YURI × TSUKI</div><div class="nav-links"><a href="#secret">Letter</a><a href="#memories">Stars</a><a href="#photos">Photos</a><a href="#question">♡</a></div><div class="nav-tools"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span id="themeIcon">☾</span><span class="theme-label">Theme</span></button><div class="date-pill">23 · 12 · 2026</div></div></nav>
 
 <header class="hero">
  <div class="hero-card">
@@ -226,7 +466,7 @@ body{background-size:160% 160%;animation:lavender-drift 24s ease-in-out infinite
   <div class="eyebrow">A LITTLE STORY MADE FOR YOU</div>
   <h1>Our Lavender<br>Story</h1>
   <p class="sub">ถึง Yuri<br>มีเรื่องเล็ก ๆ จาก Tsuki ที่อยากให้เธอได้อ่าน<br>ค่อย ๆ เปิดดูไปด้วยกันนะครับ</p>
-  <button class="btn" onclick="document.getElementById('secret').scrollIntoView({behavior:'smooth'})">เริ่มต้นเรื่องราว ♡</button>
+  <button class="btn" onclick="document.getElementById('secret').scrollIntoView({behavior:'smooth'})">เริ่มต้นเรื่องราว ♡</button><div class="hero-scroll-cue"><span></span><small>SCROLL TO EXPLORE</small></div>
  </div>
 </header>
 
@@ -326,7 +566,7 @@ body{background-size:160% 160%;animation:lavender-drift 24s ease-in-out infinite
   <strong>With love, Tsuki</strong>
  </div>
 </section>
-<footer>Made with care · Yuri × Tsuki · 23 December 2026</footer>
+<footer class="site-footer">Made with care · Yuri × Tsuki · 23 December 2026</footer><div class="creator-credit"><div class="credit-line"><span></span><small>DESIGNED & BUILT WITH CARE</small><span></span></div><div class="credit-title">MADE BY <em>AKA: VELOX</em></div><div class="credit-sub">A little piece of the internet, made with heart.</div></div>
 </div>
 <button class="floating-top" id="topButton" aria-label="กลับขึ้นด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="lightbox" id="lightbox" onclick="closePhoto(event)" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่"><button aria-label="ปิด">×</button><img id="lightboxImage" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
@@ -403,6 +643,31 @@ function addSparkle(){
  setTimeout(()=>{el.remove();sparkleCount--;},10000);
 }
 setInterval(addSparkle,950);
+
+/* Theme switch — remembers the visitor's preference */
+(function(){
+ const toggle=document.getElementById('themeToggle');
+ const icon=document.getElementById('themeIcon');
+ const meta=document.querySelector('meta[name="theme-color"]');
+ let saved=null;
+ try{saved=localStorage.getItem('yuri-tsuki-theme')}catch(e){}
+ const initial=saved==='dark'||saved==='light'?saved:'light';
+ function applyTheme(theme){
+  document.body.dataset.theme=theme;
+  const dark=theme==='dark';
+  icon.textContent=dark?'☀':'☾';
+  toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  toggle.setAttribute('aria-pressed',String(dark));
+  toggle.title=dark?'Switch to light mode':'Switch to dark mode';
+  meta.setAttribute('content',dark?'#171020':'#f7f3ff');
+  try{localStorage.setItem('yuri-tsuki-theme',theme)}catch(e){}
+ }
+ applyTheme(initial);
+ toggle.addEventListener('click',()=>{
+  applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
+ });
+})();
+
 </script>
 </body>
 </html>
