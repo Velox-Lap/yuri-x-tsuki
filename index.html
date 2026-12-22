@@ -54,51 +54,28 @@
   </div>
   <div class="filebox">
    <strong>Our Special Song ♡</strong>
-   <p class="note">เพลงรัก — Three Man Down</p>
-   <video id="player" controls loop playsinline preload="metadata" poster="PAINO1.png">
+   <p class="note">เพลงรัก — Three Man Down · Piano Version</p>
+   <video id="player" class="audio-source" autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
     <source src="%5B%E0%B9%82%E0%B8%99%E0%B9%89%E0%B8%95%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B8%A2%E0%B9%82%E0%B8%99%5D%20%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%20-%20Three%20Man%20Down.mp4" type="video/mp4">
-    เบราว์เซอร์ไม่รองรับการเล่นวิดีโอ
+    เบราว์เซอร์นี้ไม่รองรับไฟล์เพลง
    </video>
-   <div class="note">กดเล่นวิดีโอเพื่อฟังเพลงและดูการเล่นเปียโนระหว่างอ่านเรื่องราว ♡</div>
-   <div class="note" id="audioStatus">เพลงรัก · Three Man Down</div>
-   <div class="piano-console">
-    <div class="piano-console-head">
-     <div><span class="piano-kicker">LIVE PIANO VISUALIZER</span><strong>Notes in the air</strong></div>
-     <span class="piano-live-state" id="pianoStatus"><i></i> รอเสียงเพลง</span>
+   <div class="music-player" id="musicPlayer">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="เล่นเพลง" aria-pressed="false">
+     <span id="musicToggleIcon" aria-hidden="true">▶</span>
+    </button>
+    <div class="music-player-main">
+     <div class="music-player-meta">
+      <div><strong>เพลงรัก</strong><span>Three Man Down · Piano</span></div>
+      <span class="music-status" id="audioStatus" role="status">กำลังเตรียมเพลง…</span>
+     </div>
+     <input class="music-seek" id="musicSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="ตำแหน่งเพลง">
+     <div class="music-time"><span id="musicCurrent">0:00</span><span id="musicDuration">--:--</span></div>
     </div>
-    <div class="piano-roll-wrap">
-     <canvas id="pianoRoll" aria-label="ภาพโน้ตเปียโนเคลื่อนไหวตามเสียงเพลง"></canvas>
-     <div class="roll-caption"><span>NEON NOTE TRAILS</span><span>LISTEN · FEEL · REMEMBER</span></div>
-    </div>
-    <div class="piano-keyboard-wrap">
-     <div class="piano-keyboard-label"><span>แตะคีย์เพื่อเล่นโน้ต</span><span>2 OCTAVES · C4 — B5</span></div>
-     <div class="piano-keys" id="pianoKeys" aria-label="เปียโนเสมือนสองอ็อกเทฟ"></div>
-    </div>
-    <div class="piano-footnote">แสงโน้ตประมาณตำแหน่งจากความถี่เสียงเพลง จึงไม่ใช่ MIDI ต้นฉบับ · กดคีย์ค้างเพื่อเล่นและปล่อยเพื่อหยุด</div>
    </div>
+   <p class="music-autoplay-hint" id="autoplayHint">เพลงจะเริ่มเล่นอัตโนมัติเมื่อเบราว์เซอร์อนุญาต หากยังไม่เล่นให้แตะปุ่ม Play ♡</p>
+   
 
-   <div class="score-sync" id="scoreSync">
-    <div class="score-sync-head">
-     <div><span class="piano-kicker">FOLLOW THE ORIGINAL SCORE</span><strong>โน้ตเพลงรัก · Three Man Down</strong><small>แสดงภาพโน้ตที่คุณอัปโหลด และเปลี่ยนหน้าตามความคืบหน้าวิดีโอ</small></div>
-     <span class="score-measure" id="scoreMeasure">พร้อมเล่น</span>
-    </div>
-    <div class="score-tabs" role="group" aria-label="เลือกหน้าโน้ตเพลง">
-     <button type="button" class="score-tab active" data-score-page="0">PAGE 01</button>
-     <button type="button" class="score-tab" data-score-page="1">PAGE 02</button>
-     <button type="button" class="score-tab" data-score-page="2">PAGE 03</button>
-    </div>
-    <div class="score-sheet-frame">
-     <div class="score-laser" id="scoreLaser"></div>
-     <img id="scoreSheet" src="PAINO1.png" alt="โน้ตเปียโน เพลงรัก Three Man Down หน้า 1" loading="lazy">
-    </div>
-    <div class="score-controls">
-     <button type="button" class="score-arrow" id="scorePrev">← หน้าก่อน</button>
-     <span id="scorePageLabel">หน้า 1 จาก 3</span>
-     <button type="button" class="score-arrow" id="scoreNext">หน้าถัดไป →</button>
-    </div>
-    <div class="score-sync-progress"><span id="scoreSyncFill"></span></div>
-    <p class="score-footnote">ภาพโน้ตต้นฉบับใช้เป็นแผ่นอ้างอิง · Piano Roll ด้านบนตอบสนองกับเสียงจากวิดีโอแบบเรียลไทม์</p>
-   </div>
+   
   </div>
  </div>
 </section>
