@@ -1042,7 +1042,7 @@ setInterval(addSparkle,950);
 })();
 
 
-/* ===== Two-octave piano keyboard + audio-reactive neon roll ===== */
+/* ===== Two-octave piano keyboard + pitch-gated neon roll ===== */
 (function(){
  const player=document.getElementById('player');
  const keysRoot=document.getElementById('pianoKeys');
@@ -1052,8 +1052,24 @@ setInterval(addSparkle,950);
  const ctx=canvas.getContext('2d');
  const startMidi=60,endMidi=83,whitePitchSet=new Set([0,2,4,5,7,9,11]);
  const noteNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
- const laneCenters={},keyElements=new Map();
+ const laneCenters={},keyElements=new Map(),keyTimers=new Map();
+ const trackStates=new Map(),manualVoices=new Map(),fallingNotes=[];
  let whiteIndex=0;
+ function flashKey(midi,duration=145){
+  const key=keyElements.get(midi);
+  if(!key)return;
+  clearTimeout(keyTimers.get(midi));
+  key.classList.add('is-lit');
+  key.style.setProperty('--key-energy','.85');
+  const timer=setTimeout(()=>{
+   if(!manualVoices.has(midi)){
+    key.classList.remove('is-lit');
+    key.style.removeProperty('--key-energy');
+   }
+   keyTimers.delete(midi);
+  },duration);
+  keyTimers.set(midi,timer);
+ }
  for(let midi=startMidi;midi<=endMidi;midi++){
   const pitch=midi%12,isWhite=whitePitchSet.has(pitch);
   const key=document.createElement('button');
@@ -1073,16 +1089,26 @@ setInterval(addSparkle,950);
    key.style.transform='translateX(-50%)';
    laneCenters[midi]=whiteIndex/14;
   }
-  key.addEventListener('pointerdown',()=>playKey(midi,key));
-  keysRoot.appendChild(key);keyElements.set(midi,key);
+  key.addEventListener('pointerdown',event=>{
+   if(event.button!==undefined&&event.button!==0)return;
+   event.preventDefault();
+   try{key.setPointerCapture(event.pointerId)}catch(error){}
+   pressManualKey(midi,key);
+  });
+  key.addEventListener('pointerup',()=>releaseManualKey(midi));
+  key.addEventListener('pointercancel',()=>releaseManualKey(midi));
+  key.addEventListener('lostpointercapture',()=>releaseManualKey(midi));
+  keysRoot.appendChild(key);
+  keyElements.set(midi,key);
+  trackStates.set(midi,{active:false,lastAbove:0,lastTrigger:0});
  }
  let audioContext=null,analyser=null,sourceNode=null,frequencyData=null;
- const lastEnergy=new Map(),lastTrigger=new Map(),fallingNotes=[];
  let width=0,height=0,raf=0,playing=false,lastFrame=0;
  function resizeCanvas(){
   const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
   width=rect.width;height=rect.height;
-  canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
+  canvas.width=Math.max(1,Math.round(width*dpr));
+  canvas.height=Math.max(1,Math.round(height*dpr));
   ctx.setTransform(dpr,0,0,dpr,0,0);
  }
  new ResizeObserver(resizeCanvas).observe(canvas);resizeCanvas();
@@ -1092,58 +1118,133 @@ setInterval(addSparkle,950);
    if(!AudioCtx)throw new Error('Web Audio API is unavailable');
    audioContext=new AudioCtx();
    analyser=audioContext.createAnalyser();
-   analyser.fftSize=8192;analyser.smoothingTimeConstant=.72;
+   analyser.fftSize=16384;
+   analyser.smoothingTimeConstant=.34;
+   analyser.minDecibels=-90;
+   analyser.maxDecibels=-25;
    frequencyData=new Uint8Array(analyser.frequencyBinCount);
    sourceNode=audioContext.createMediaElementSource(player);
-   sourceNode.connect(analyser);analyser.connect(audioContext.destination);
+   sourceNode.connect(analyser);
+   analyser.connect(audioContext.destination);
   }
   if(audioContext.state==='suspended')audioContext.resume();
   return audioContext;
  }
- function playKey(midi,key){
+ function pressManualKey(midi,key){
+  if(manualVoices.has(midi))return;
   try{
-   const ac=ensureAudio(),freq=440*Math.pow(2,(midi-69)/12),now=ac.currentTime;
+   const ac=ensureAudio(),now=ac.currentTime;
+   const freq=440*Math.pow(2,(midi-69)/12);
    const gain=ac.createGain(),fundamental=ac.createOscillator(),harmonic=ac.createOscillator();
+   const harmonicGain=ac.createGain();
    fundamental.type='sine';fundamental.frequency.setValueAtTime(freq,now);
    harmonic.type='sine';harmonic.frequency.setValueAtTime(freq*2.01,now);
-   const harmonicGain=ac.createGain();harmonicGain.gain.setValueAtTime(.13,now);
-   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.018);
-   gain.gain.exponentialRampToValueAtTime(.035,now+.22);gain.gain.exponentialRampToValueAtTime(.0001,now+1.15);
-   fundamental.connect(gain);harmonic.connect(harmonicGain);harmonicGain.connect(gain);gain.connect(ac.destination);
-   fundamental.start(now);harmonic.start(now);fundamental.stop(now+1.2);harmonic.stop(now+1.2);
-   key.classList.add('is-lit');setTimeout(()=>key.classList.remove('is-lit'),210);
-   spawnNote(midi,175);
-   status.innerHTML='<i></i> เล่นโน้ต '+noteNames[midi%12]+(Math.floor(midi/12)-1);
-  }catch(error){status.innerHTML='<i></i> เบราว์เซอร์นี้ไม่รองรับเสียงเปียโนทดลอง';}
+   harmonicGain.gain.setValueAtTime(.12,now);
+   gain.gain.setValueAtTime(.0001,now);
+   gain.gain.exponentialRampToValueAtTime(.12,now+.025);
+   gain.gain.setTargetAtTime(.055,now+.12,.055);
+   fundamental.connect(gain);
+   harmonic.connect(harmonicGain);
+   harmonicGain.connect(gain);
+   gain.connect(ac.destination);
+   fundamental.start(now);harmonic.start(now);
+   manualVoices.set(midi,{gain,fundamental,harmonic,key});
+   key.classList.add('is-lit');
+   key.style.setProperty('--key-energy','1');
+   spawnNote(midi,150);
+   status.innerHTML='<i></i> เล่นโน้ต '+noteNames[midi%12]+(Math.floor(midi/12)-1)+' · ปล่อยเพื่อหยุด';
+  }catch(error){
+   status.innerHTML='<i></i> เบราว์เซอร์นี้ไม่รองรับเสียงเปียโนทดลอง';
+  }
+ }
+ function releaseManualKey(midi){
+  const voice=manualVoices.get(midi);
+  if(!voice)return;
+  manualVoices.delete(midi);
+  try{
+   const now=audioContext.currentTime;
+   voice.gain.gain.cancelScheduledValues(now);
+   voice.gain.gain.setTargetAtTime(.0001,now,.035);
+   voice.fundamental.stop(now+.2);
+   voice.harmonic.stop(now+.2);
+  }catch(error){}
+  const key=keyElements.get(midi);
+  if(key){
+   setTimeout(()=>{
+    if(!manualVoices.has(midi)){
+     key.classList.remove('is-lit');
+     key.style.removeProperty('--key-energy');
+    }
+   },130);
+  }
+ }
+ function releaseAllManualKeys(){
+  for(const midi of [...manualVoices.keys()])releaseManualKey(midi);
  }
  function spawnNote(midi,energy){
-  fallingNotes.push({midi,y:-8,length:38+energy*.28,speed:1.05+energy/130,alpha:.72+energy/900});
-  if(fallingNotes.length>60)fallingNotes.shift();
+  fallingNotes.push({
+   midi,y:-8,
+   length:Math.min(76,35+energy*.2),
+   speed:1.15+Math.min(energy,180)/180,
+   alpha:Math.min(.95,.62+energy/500)
+  });
+  if(fallingNotes.length>36)fallingNotes.shift();
+ }
+ function notePeak(midi,binHz){
+  const freq=440*Math.pow(2,(midi-69)/12);
+  const center=freq/binHz;
+  const spread=Math.max(1,Math.ceil(center*.022));
+  const low=Math.max(2,Math.floor(center)-spread);
+  const high=Math.min(frequencyData.length-3,Math.ceil(center)+spread);
+  let peak=0,peakBin=-1;
+  for(let bin=low;bin<=high;bin++){
+   const value=frequencyData[bin];
+   if(value>peak){peak=value;peakBin=bin;}
+  }
+  if(peakBin<0)return 0;
+  const before=frequencyData[peakBin-1],after=frequencyData[peakBin+1];
+  // Reject flat/noisy bands; keep distinct spectral peaks only.
+  if(peak<before||peak<after||peak-Math.min(before,after)<2)return 0;
+  return peak;
  }
  function readTrack(){
   if(!analyser||!frequencyData||player.paused||player.ended)return;
   analyser.getByteFrequencyData(frequencyData);
-  const sampleRate=audioContext.sampleRate,binHz=sampleRate/analyser.fftSize,now=performance.now();
+  const binHz=audioContext.sampleRate/analyser.fftSize;
+  const now=performance.now();
+  const thresholdOn=108,thresholdOff=88,releaseMs=145;
+  const candidates=[];
   for(let midi=startMidi;midi<=endMidi;midi++){
-   const freq=440*Math.pow(2,(midi-69)/12),bin=Math.round(freq/binHz);
-   let sum=0,count=0;
-   for(let b=Math.max(0,bin-1);b<=Math.min(frequencyData.length-1,bin+1);b++){sum+=frequencyData[b];count++;}
-   const energy=count?sum/count:0,previous=lastEnergy.get(midi)||0;
-   if(energy>77 && (previous<=77 || now-(lastTrigger.get(midi)||0)>330)){
-    spawnNote(midi,energy);lastTrigger.set(midi,now);
+   const energy=notePeak(midi,binHz);
+   const state=trackStates.get(midi);
+   if(energy>=thresholdOn){
+    state.lastAbove=now;
+    if(!state.active&&now-state.lastTrigger>170){
+     candidates.push({midi,energy});
+     state.lastTrigger=now;
+    }
+    state.active=true;
+   }else if(energy>=thresholdOff){
+    state.lastAbove=now;
+   }else if(state.active&&now-state.lastAbove>releaseMs){
+    state.active=false;
    }
-   lastEnergy.set(midi,energy);
-   const key=keyElements.get(midi);
-   if(key){
-    if(energy>48){key.classList.add('is-lit');key.style.setProperty('--key-energy',Math.min(1,energy/180))}
-    else{key.classList.remove('is-lit');key.style.removeProperty('--key-energy')}
-   }
+  }
+  // Limit each analysis frame to the clearest detected attacks.
+  candidates.sort((a,b)=>b.energy-a.energy);
+  for(const note of candidates.slice(0,4)){
+   spawnNote(note.midi,note.energy);
+   flashKey(note.midi,135);
+  }
+ }
+ function resetTrackStates(){
+  for(const state of trackStates.values()){
+   state.active=false;state.lastAbove=0;
   }
  }
  function draw(time=0){
   const delta=Math.min(34,time-(lastFrame||time));lastFrame=time;
   ctx.clearRect(0,0,width,height);
-  // Lanes and a luminous landing line.
   for(let midi=startMidi;midi<=endMidi;midi++){
    const x=laneCenters[midi]*width;
    ctx.strokeStyle=(midi%12===0)?'rgba(218,190,255,.12)':'rgba(196,164,230,.055)';
@@ -1151,7 +1252,8 @@ setInterval(addSparkle,950);
   }
   const landing=height-10;
   const edge=ctx.createLinearGradient(0,landing-8,0,landing+5);
-  edge.addColorStop(0,'rgba(206,163,255,0)');edge.addColorStop(1,'rgba(206,163,255,.42)');
+  edge.addColorStop(0,'rgba(206,163,255,0)');
+  edge.addColorStop(1,'rgba(206,163,255,.42)');
   ctx.fillStyle=edge;ctx.fillRect(0,landing-8,width,13);
   if(playing)readTrack();
   for(let i=fallingNotes.length-1;i>=0;i--){
@@ -1161,18 +1263,24 @@ setInterval(addSparkle,950);
    const grad=ctx.createLinearGradient(x,n.y-trail,x,n.y+5);
    grad.addColorStop(0,'rgba(183,137,255,0)');
    grad.addColorStop(.48,'rgba(196,149,255,'+(n.alpha*.45)+')');
-   grad.addColorStop(1,'rgba(255,222,255,'+(n.alpha)+')');
-   ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#c997ff';ctx.strokeStyle=grad;ctx.lineWidth=(n.midi%12===1||n.midi%12===3||n.midi%12===6||n.midi%12===8||n.midi%12===10)?4:5;
+   grad.addColorStop(1,'rgba(255,222,255,'+n.alpha+')');
+   ctx.save();
+   ctx.shadowBlur=18;ctx.shadowColor='#c997ff';
+   ctx.strokeStyle=grad;
+   ctx.lineWidth=(n.midi%12===1||n.midi%12===3||n.midi%12===6||n.midi%12===8||n.midi%12===10)?4:5;
    ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,n.y-trail);ctx.lineTo(x,n.y+2);ctx.stroke();
-   ctx.fillStyle='#fff0ff';ctx.shadowBlur=22;ctx.beginPath();ctx.arc(x,n.y+2,2.2,0,Math.PI*2);ctx.fill();ctx.restore();
+   ctx.fillStyle='#fff0ff';ctx.shadowBlur=22;
+   ctx.beginPath();ctx.arc(x,n.y+2,2.2,0,Math.PI*2);ctx.fill();
+   ctx.restore();
    if(n.y>height+35)fallingNotes.splice(i,1);
   }
   raf=requestAnimationFrame(draw);
  }
  function startVisualizer(){
   try{
-   ensureAudio();playing=true;status.classList.add('playing');
-   status.innerHTML='<i></i> แสงโน้ตตอบสนองตามเสียงเพลง';
+   ensureAudio();resetTrackStates();playing=true;
+   status.classList.add('playing');
+   status.innerHTML='<i></i> ตรวจจับจังหวะเริ่มโน้ตจากเสียงเพลง';
   }catch(error){
    playing=false;status.classList.remove('playing');
    status.innerHTML='<i></i> กดคีย์เปียโนด้านล่างเพื่อทดลองเล่น';
@@ -1180,14 +1288,32 @@ setInterval(addSparkle,950);
   if(!raf)raf=requestAnimationFrame(draw);
  }
  player.addEventListener('play',startVisualizer);
- player.addEventListener('pause',()=>{playing=false;status.classList.remove('playing');status.innerHTML='<i></i> หยุดชั่วคราว · แตะคีย์เพื่อเล่นต่อ';});
- player.addEventListener('ended',()=>{playing=false;status.classList.remove('playing');});
- keysRoot.addEventListener('keydown',e=>{
-  if(e.key===' '||e.key==='Enter'){const key=e.target.closest('.piano-key');if(key){e.preventDefault();playKey(Number(key.dataset.midi),key)}}
+ player.addEventListener('pause',()=>{
+  playing=false;resetTrackStates();status.classList.remove('playing');
+  status.innerHTML='<i></i> หยุดชั่วคราว · แตะคีย์เพื่อทดลองเล่น';
+ });
+ player.addEventListener('ended',()=>{
+  playing=false;resetTrackStates();status.classList.remove('playing');
+ });
+ keysRoot.addEventListener('keydown',event=>{
+  const key=event.target.closest('.piano-key');
+  if(!key||event.repeat||!(event.key===' '||event.key==='Enter'))return;
+  event.preventDefault();
+  pressManualKey(Number(key.dataset.midi),key);
+ });
+ keysRoot.addEventListener('keyup',event=>{
+  const key=event.target.closest('.piano-key');
+  if(key&&(event.key===' '||event.key==='Enter')){
+   event.preventDefault();releaseManualKey(Number(key.dataset.midi));
+  }
+ });
+ window.addEventListener('blur',releaseAllManualKeys);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)releaseAllManualKeys();
  });
  if(!raf)raf=requestAnimationFrame(draw);
 })();
- 
+
 /* ===== Cursor aura and sparkle trail for mouse users ===== */
 (function(){
  const aura=document.getElementById('cursorAura');
